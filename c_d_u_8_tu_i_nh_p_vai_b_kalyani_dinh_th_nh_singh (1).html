@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#211c27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dinh Thự Singh" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Trò chơi nhập vai Cô Dâu 8 Tuổi (Balika Vadhu) tại Dinh thự nhà Singh — Nhập vai độc quyền Bà Kalyani Devi Singh." />
+  <title>Cô Dâu 8 Tuổi · Dinh Thự Nhà Singh — Nhập Vai Bà Kalyani</title>
+  <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+
+  <!-- Google Fonts: Inter cho hội thoại dễ đọc + Georgia/Times New Roman cho chất cổ điển Rajasthan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Georgia', '"Times New Roman"', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       BIẾN MÀU GIAO DIỆN: CHẾ ĐỘ ĐÊM HOÀNG GIA HAVELI (MẶC ĐỊNH) & GIẤY CỔ SÁNG
+       ========================================================================= */
+    :root {
+      --bg-canvas: #16121c;
+      --bg-surface: #211c27;
+      --bg-surface-2: #2b2433;
+      --bg-header: rgba(26, 20, 33, 0.94);
+      --bg-composer: rgba(26, 20, 33, 0.96);
+      --bg-input: #1b1622;
+      --border-gold: rgba(211, 165, 108, 0.42);
+      --border-gold-strong: #d3a56c;
+      --border-subtle: rgba(211, 165, 108, 0.22);
+      --text-primary: #fff6ea;
+      --text-secondary: #f7e5db;
+      --text-muted: #c8b6ad;
+      --gold-light: #f5d5a6;
+      --gold-warm: #e7ba7f;
+      --gold-deep: #c49256;
+      --grad-royal: linear-gradient(145deg, #542b37 0%, #493344 53%, #173f45 100%);
+      --grad-kalyani: linear-gradient(125deg, #5c2838 0%, #412333 65%, #321d2b 100%);
+      --shadow-haveli: 0 10px 28px rgba(8, 5, 12, 0.42);
+
+      /* Màu cho 7 thẻ Style Tags (Dark Haveli) */
+      --scene-bg: linear-gradient(135deg, rgba(78, 41, 55, 0.88), rgba(33, 28, 43, 0.95));
+      --scene-border: rgba(211, 165, 108, 0.55);
+      --arrival-bg: linear-gradient(135deg, rgba(25, 67, 68, 0.88), rgba(31, 46, 52, 0.95));
+      --arrival-border: rgba(138, 188, 170, 0.55);
+      --voices-bg: #231d2c;
+      --voices-border: rgba(212, 175, 115, 0.36);
+      --family-bg: linear-gradient(135deg, rgba(68, 50, 44, 0.88), rgba(43, 35, 45, 0.95));
+      --family-border: rgba(203, 152, 102, 0.5);
+      --secret-bg: rgba(42, 36, 50, 0.92);
+      --secret-border: rgba(203, 164, 111, 0.65);
+      --choice-bg: rgba(84, 43, 55, 0.45);
+      --choice-hover: rgba(114, 58, 74, 0.72);
+      --hud-bg: linear-gradient(135deg, rgba(23, 28, 38, 0.95), rgba(35, 29, 44, 0.96));
+      --hud-border: rgba(211, 165, 108, 0.45);
+
+      --speaker-color: #f6cf92;
+      --action-color: #d6c3b8;
+      --dialogue-color: #fff6e5;
+      --track-bg: rgba(255, 246, 234, 0.12);
+    }
+
+    /* Chế độ Sáng: Giấy Cổ Điển (Light Parchment) */
+    body.theme-light {
+      --bg-canvas: #f6eee0;
+      --bg-surface: #fffaf0;
+      --bg-surface-2: #f4e8d3;
+      --bg-header: rgba(255, 250, 240, 0.95);
+      --bg-composer: rgba(255, 250, 240, 0.97);
+      --bg-input: #ffffff;
+      --border-gold: rgba(176, 125, 65, 0.42);
+      --border-gold-strong: #b68040;
+      --border-subtle: rgba(176, 125, 65, 0.24);
+      --text-primary: #2a1b22;
+      --text-secondary: #3f2d34;
+      --text-muted: #745e64;
+      --gold-light: #7c4516;
+      --gold-warm: #9a5b1e;
+      --gold-deep: #7a4617;
+      --grad-royal: linear-gradient(145deg, #6d3141 0%, #5a3c50 53%, #1e5259 100%);
+      --grad-kalyani: linear-gradient(125deg, #742f43 0%, #582739 100%);
+      --shadow-haveli: 0 8px 22px rgba(96, 62, 34, 0.12);
+
+      --scene-bg: linear-gradient(135deg, #fbf0e2, #f5e6d8);
+      --scene-border: #cfa169;
+      --arrival-bg: linear-gradient(135deg, #e7f4ef, #eef7f4);
+      --arrival-border: #6ba592;
+      --voices-bg: #fffdf8;
+      --voices-border: #d7b281;
+      --family-bg: linear-gradient(135deg, #f9efe1, #f3e4d0);
+      --family-border: #c59560;
+      --secret-bg: #f4edf6;
+      --secret-border: #9f7ca8;
+      --choice-bg: #f8ebdc;
+      --choice-hover: #f2dec5;
+      --hud-bg: linear-gradient(135deg, #f6ebd9, #efe2ce);
+      --hud-border: #c99a62;
+
+      --speaker-color: #822b3e;
+      --action-color: #6d585f;
+      --dialogue-color: #1f1419;
+      --track-bg: rgba(84, 43, 55, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Họa tiết chấm vàng tinh tế gợi cảm giác kiến trúc Rajasthan */
+    .haveli-bg-pattern {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(211, 165, 108, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 84% 78%, rgba(23, 63, 69, 0.12) 0%, transparent 46%);
+    }
+
+    /* Thanh cuộn tông vàng cổ điển */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(211, 165, 108, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(211, 165, 108, 0.65);
+    }
+
+    /* =========================================================================
+       PHONG CÁCH 7 THẺ STYLE TAGS & 2 THANH REGEX HUD
+       ========================================================================= */
+    .kv01-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .kv01-scene, .kv01-arrival, .kv01-voices, .kv01-family, .kv01-secret, .kv01-hud {
+      border-radius: 14px;
+      padding: 13px 16px;
+      line-height: 1.72;
+      box-shadow: var(--shadow-haveli);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kv01-cap {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.35px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kv01-body {
+      font-size: 14.8px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .kv01-scene {
+      background: var(--scene-bg);
+      border: 1px solid var(--scene-border);
+      border-left: 4px solid #e7ba7f;
+    }
+    .kv01-scene .kv01-cap { color: var(--gold-light); }
+    .kv01-scene .kv01-body { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; }
+
+    .kv01-arrival {
+      background: var(--arrival-bg);
+      border: 1px solid var(--arrival-border);
+      border-left: 4px solid #78bfa7;
+    }
+    .kv01-arrival .kv01-cap { color: #9ce6cd; }
+    body.theme-light .kv01-arrival .kv01-cap { color: #196853; }
+
+    .kv01-voices {
+      background: var(--voices-bg);
+      border: 1px solid var(--voices-border);
+    }
+    .kv01-voices .kv01-cap { color: var(--gold-warm); }
+
+    .kv01-family {
+      background: var(--family-bg);
+      border: 1px solid var(--family-border);
+    }
+    .kv01-family .kv01-cap { color: #f0c28c; }
+    body.theme-light .kv01-family .kv01-cap { color: #8c521b; }
+
+    .kv01-secret {
+      background: var(--secret-bg);
+      border: 1px dashed var(--secret-border);
+    }
+    .kv01-secret .kv01-cap { color: #ffd49a; }
+    body.theme-light .kv01-secret .kv01-cap { color: #6e3b7a; }
+
+    .kv01-hud {
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-border);
+      padding: 12px 15px;
+    }
+    .kv01-hud .kv01-cap { color: var(--gold-light); margin-bottom: 7px; }
+
+    /* Định dạng chi tiết bên trong <kalvoices> */
+    .kv-line {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(211, 165, 108, 0.16);
+    }
+    .kv-line:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .kv-speaker {
+      display: inline-block;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--speaker-color);
+      letter-spacing: 0.25px;
+      margin-right: 6px;
+    }
+    .kv-action {
+      font-style: italic;
+      color: var(--action-color);
+      font-size: 14px;
+    }
+    .kv-dialogue {
+      color: var(--dialogue-color);
+      font-weight: 500;
+      line-height: 1.78;
+    }
+
+    /* Hỗ trợ vùng an toàn cho iOS PWA toàn màn hình */
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+
+    /* Nút gợi ý tự do <kalchoice> — nhấn để điền vào ô chat (không tự gửi) */
+    .kv01-choices-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .kv01-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--choice-bg);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .kv01-choice:hover {
+      background: var(--choice-hover);
+      border-color: var(--gold-warm);
+      transform: translateY(-1px);
+    }
+    .kv01-choice:active { transform: scale(0.98); }
+    .kv01-choice-icon {
+      color: var(--gold-warm);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Thanh chỉ số Regex nội tuyến trong <kalhud> */
+    .kv01-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    body.theme-light .kv01-meter {
+      background: rgba(130, 82, 42, 0.06);
+    }
+    .kv01-meter-name {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      min-width: 145px;
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+    .kv01-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      overflow: hidden;
+    }
+    .kv01-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kv01-trust .kv01-fill {
+      background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
+    }
+    .kv01-tension .kv01-fill {
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #dc2626);
+    }
+    .kv01-meter b {
+      min-width: 38px;
+      text-align: right;
+      font-family: Georgia, serif;
+      color: var(--gold-light);
+    }
+
+    /* Bong bóng người chơi (Bà Kalyani) */
+    .kalyani-bubble {
+      background: var(--grad-kalyani);
+      border: 1px solid rgba(231, 186, 127, 0.55);
+      color: #fff6ea;
+      box-shadow: 0 8px 22px rgba(20, 6, 14, 0.32);
+    }
+
+    /* Animation mượt khi tin nhắn mới xuất hiện */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-appear {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng đang soạn cảnh */
+    @keyframes dotPulse {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.38; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot { animation: dotPulse 1.25s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Thanh nút hành động dưới mỗi tin nhắn */
+    .msg-actions {
+      opacity: 0.52;
+      transition: opacity 0.18s ease;
+    }
+    .msg-wrap:hover .msg-actions,
+    .msg-wrap:focus-within .msg-actions {
+      opacity: 1;
+    }
+
+    /* Textarea composer tự co giãn gọn gàng */
+    #chat-input {
+      min-height: 44px;
+      max-height: 150px;
+      resize: none;
+    }
+
+    /* Ẩn HUD trên header nếu người dùng tắt */
+    body.hide-hud #header-hud-bar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="haveli-bg-pattern h-[100dvh] w-full flex flex-col overflow-hidden">
+
+  <!-- =========================================================================
+       1. THANH TIÊU ĐỀ CỐ ĐỊNH & HUD HAI CHỈ SỐ TRỰC TIẾP
+       ========================================================================= -->
+  <header class="shrink-0 z-30 border-b backdrop-blur-md safe-top"
+    style="background: var(--bg-header); border-color: var(--border-gold);">
+    <!-- Hàng trên -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Trái: Nút Thẻ Giới Thiệu + Tiêu đề Thế Giới & Nhãn ERA -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button onclick="openIntroModal()" title="Xem Thẻ Giới Thiệu Dinh Thự Singh"
+          class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition hover:scale-105 active:scale-95"
+          style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #ffe9cb;">
+          <span class="font-serif text-lg leading-none">♛</span>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif text-sm sm:text-base font-bold tracking-wide truncate" style="color: var(--gold-light);">
+              CÔ DÂU 8 TUỔI · DINH THỰ SINGH
+            </h1>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+            <button onclick="openLoreDrawer('seeds')" title="Nhấn để chuyển ERA hoặc chọn 30 Hạt Giống Khoảnh Khắc"
+              id="header-era-pill"
+              class="px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider border transition hover:brightness-110"
+              style="border-color: var(--border-gold-strong); background: rgba(211, 165, 108, 0.14); color: var(--gold-light);">
+              ERA–1A · NGÀY 01
+            </button>
+            <button onclick="openLoreDrawer('family')" title="Xem hồ sơ nhánh IF Ông Nội Dharamveer"
+              class="px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-wider border transition hover:brightness-110"
+              style="border-color: rgba(138, 200, 180, 0.6); background: rgba(23, 63, 69, 0.35); color: #bdf6e2;">
+              IF · ÔNG NỘI CÒN SỐNG
+            </button>
+            <span class="hidden md:inline text-[11px] ml-1" style="color: var(--text-muted);">
+              Vai của bạn: <strong style="color: var(--gold-warm);">Bà Kalyani (Dadisa)</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phải: Nút Thẻ Giới Thiệu, Sổ Gia Phả & Tri Thức, Cài Đặt -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="toggleLightTheme(!state.settings.lightTheme)" id="btn-quick-theme" title="Đổi giao diện Đêm Rajasthan / Giấy Cổ Sáng"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm border transition hover:brightness-110"
+          style="border-color: var(--border-subtle); background: var(--bg-surface-2); color: var(--gold-light);">
+          ☀️
+        </button>
+
+        <button onclick="openIntroModal()" title="Thẻ Mở Đầu"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition hover:brightness-110"
+          style="border-color: var(--border-subtle); background: var(--bg-surface-2); color: var(--text-secondary);">
+          <span>✦</span>
+          <span>Giới thiệu</span>
+        </button>
+
+        <button onclick="openLoreDrawer('family')" title="Sổ Gia Phả, Ký Ức & 30 Hạt Giống"
+          class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border transition hover:brightness-110"
+          style="border-color: var(--border-gold); background: var(--bg-surface-2); color: var(--gold-light);">
+          <span class="text-sm">📖</span>
+          <span class="hidden sm:inline">Sổ Tri Thức</span>
+          <span id="header-memory-badge" class="hidden min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center bg-[#d3a56c] text-[#1a131f]">0</span>
+        </button>
+
+        <button onclick="openSettingsDrawer('general')" title="Cài đặt, Kết nối AI & Xuất bản App"
+          class="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl text-xs font-semibold border transition hover:brightness-110"
+          style="border-color: var(--border-subtle); background: var(--bg-surface-2); color: var(--text-secondary);">
+          <span class="text-sm">⚙️</span>
+          <span class="hidden sm:inline ml-1.5">Cài đặt</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hàng dưới: Hai Thanh HUD Trực Tiếp (Anandi Tin Tưởng & Căng Thẳng Nhà) -->
+    <div id="header-hud-bar" class="border-t px-3 sm:px-5 py-2" style="border-color: var(--border-subtle); background: rgba(0, 0, 0, 0.14);">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-5">
+        <!-- Thanh 1: Anandi Tin Tưởng -->
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-bold tracking-wide whitespace-nowrap min-w-[126px]" style="color: var(--text-secondary);">
+            🌿 Anandi tin tưởng
+          </span>
+          <div class="flex-1 h-2 rounded-full overflow-hidden" style="background: var(--track-bg);">
+            <div id="hud-trust-bar" class="h-full rounded-full transition-all duration-500 ease-out"
+              style="width: 15%; background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);"></div>
+          </div>
+          <span id="hud-trust-val" class="font-serif text-xs font-bold min-w-[34px] text-right" style="color: #6ee7b7;">15%</span>
+        </div>
+
+        <!-- Thanh 2: Căng Thẳng Nhà -->
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-bold tracking-wide whitespace-nowrap min-w-[126px]" style="color: var(--text-secondary);">
+            🔥 Căng thẳng nhà
+          </span>
+          <div class="flex-1 h-2 rounded-full overflow-hidden" style="background: var(--track-bg);">
+            <div id="hud-tension-bar" class="h-full rounded-full transition-all duration-500 ease-out"
+              style="width: 20%; background: linear-gradient(90deg, #f59e0b, #ef4444, #dc2626);"></div>
+          </div>
+          <span id="hud-tension-val" class="font-serif text-xs font-bold min-w-[34px] text-right" style="color: #fca5a5;">20%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. KHU VỰC HỘI THOẠI CHÍNH (RỘNG RÃI, TỐI ĐA 820PX Ở GIỮA)
+       ========================================================================= -->
+  <main id="chat-scroll" class="flex-1 overflow-y-auto px-3 sm:px-5 py-5 scroll-smooth relative">
+    <div id="chat-list" class="max-w-[820px] mx-auto flex flex-col gap-6 pb-8">
+      <!-- Tin nhắn được render động tại đây -->
+    </div>
+  </main>
+
+  <!-- Nút cuộn xuống tin nhắn mới nhất -->
+  <button id="btn-scroll-down" onclick="scrollToBottom(true)" title="Cuộn xuống mới nhất"
+    class="hidden fixed right-4 sm:right-6 bottom-[126px] z-20 w-10 h-10 rounded-full border shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95"
+    style="background: var(--bg-surface); border-color: var(--border-gold-strong); color: var(--gold-light);">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- =========================================================================
+       3. KHUNG SOẠN THẢO BÀ KALYANI & BẢNG LỆNH NHANH
+       ========================================================================= -->
+  <footer class="shrink-0 z-30 border-t backdrop-blur-md safe-bottom"
+    style="background: var(--bg-composer); border-color: var(--border-gold);">
+    <div class="max-w-[820px] mx-auto px-3 sm:px-5 pt-2">
+
+      <!-- Bảng Lệnh Nhanh (Mở/đóng gọn gàng) -->
+      <div id="quick-commands-panel" class="hidden mb-2.5 p-3 rounded-2xl border space-y-2.5 max-h-48 overflow-y-auto"
+        style="background: var(--bg-surface); border-color: var(--border-gold);">
+        <div>
+          <div class="text-[10.5px] font-bold uppercase tracking-wider mb-1.5" style="color: var(--gold-warm);">
+            ✦ Sinh hoạt nhà Singh
+          </div>
+          <div id="cmd-group-house" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="pt-1 border-t" style="border-color: var(--border-subtle);">
+          <div class="text-[10.5px] font-bold uppercase tracking-wider mb-1.5" style="color: #9ce6cd;">
+            ♜ Ông nội Dharamveer (Nhánh IF)
+          </div>
+          <div id="cmd-group-dharamveer" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Thanh công cụ nhỏ trên ô nhập: Bảng lệnh + (Hành động) + "Lời thoại" + Chọn Độ Dài Thoại -->
+      <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="btn-toggle-cmds" onclick="toggleQuickCommands()"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition hover:brightness-110"
+            style="border-color: var(--border-gold); background: var(--bg-surface-2); color: var(--gold-light);">
+            <span>⚡</span>
+            <span>Lệnh nhanh</span>
+          </button>
+
+          <button onclick="insertWrapper('(', ')', 'hành động hoặc cử chỉ của bà')"
+            title="Chèn ngoặc đơn cho hành động của bà Kalyani"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border transition hover:brightness-110"
+            style="border-color: var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);">
+            (Hành động)
+          </button>
+
+          <button onclick="insertWrapper('&quot;', '&quot;', 'lời nói của bà Kalyani')"
+            title="Chèn ngoặc kép cho lời thoại của bà Kalyani"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium border transition hover:brightness-110"
+            style="border-color: var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);">
+            "Lời thoại"
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="quick-depth-select" class="text-[11px] font-semibold hidden sm:inline" style="color: var(--text-muted);">Độ dài thoại:</label>
+          <select id="quick-depth-select" onchange="changeDialogueDepth(this.value)"
+            title="Chọn độ dài và mức chi tiết lời thoại của các NPC"
+            class="text-[11.5px] font-semibold rounded-lg px-2 py-1 border outline-none cursor-pointer"
+            style="background: var(--bg-surface-2); border-color: var(--border-gold); color: var(--gold-light);">
+            <option value="medium">Vừa phải (300–500 từ)</option>
+            <option value="detailed">Chi tiết &amp; Nhiều thoại (600–1000 từ)</option>
+            <option value="novel">Rất dài — Tiểu thuyết (1000–1500 từ)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ô nhập tin nhắn + Nút gửi -->
+      <div class="flex items-end gap-2">
+        <div class="flex-1 rounded-2xl border px-3.5 py-1.5 transition focus-within:ring-1"
+          style="background: var(--bg-input); border-color: var(--border-gold); --tw-ring-color: var(--gold-warm);">
+          <textarea id="chat-input" rows="1"
+            placeholder="Nhập lời nói hoặc (hành động) của Bà Kalyani... (Enter để gửi, Shift+Enter xuống dòng)"
+            class="w-full bg-transparent border-0 outline-none text-sm leading-relaxed py-1"
+            style="color: var(--text-primary);"></textarea>
+        </div>
+
+        <button id="btn-send" onclick="sendUserMessage()" title="Gửi lời bà Kalyani"
+          class="h-11 px-4 sm:px-5 rounded-2xl font-serif font-bold text-sm flex items-center justify-center gap-1.5 shrink-0 border transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+          style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #fff0d0;">
+          <span id="send-text">Gửi</span>
+          <svg id="send-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+          <svg id="send-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       4. MODAL THẺ GIỚI THIỆU DINH THỰ SINGH (TRÙNG KHỚP THIẾT KẾ CUNG ĐÌNH)
+       ========================================================================= -->
+  <div id="modal-intro" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-[580px] max-h-[92dvh] overflow-y-auto rounded-[20px]">
+      <button onclick="closeIntroModal()" title="Đóng"
+        class="sticky top-3 float-right mr-3 z-20 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-[#ffe9cb] border border-[#d3a56c] flex items-center justify-center font-bold transition">
+        ✕
+      </button>
+
+      <!-- Thẻ Giới Thiệu giữ nguyên tinh thần & bố cục trang trọng của người dùng -->
+      <div style="box-sizing:border-box;width:100%;overflow:hidden;border:1px solid #d3a56c;border-radius:19px;background:#211c27;color:#fff6ea;font-family:Georgia,'Times New Roman',serif;box-shadow:0 16px 40px rgba(0,0,0,.55)">
+        <div style="padding:26px 18px 23px;text-align:center;background:linear-gradient(145deg,#542b37 0%,#493344 53%,#173f45 100%);border-bottom:2px solid #d4a366">
+          <div style="font:700 10px/1.6 Inter,Arial,sans-serif;letter-spacing:2px;color:#f5d5a6">✦ BALIKA VADHU · JAITSAR · RAJASTHAN ✦</div>
+          <div style="margin:11px 0 0;font:800 28px/1.3 Georgia,serif;color:#fff0d0">CÔ DÂU 8 TUỔI</div>
+          <div style="margin:7px auto 0;font:700 17px/1.5 Georgia,serif;color:#ffd0af">Ngày đầu Anandi về nhà chồng</div>
+          <div style="margin:10px auto 0;max-width:440px;font:400 12.5px/1.8 Inter,Arial,sans-serif;color:#f7e5db">Dưới mái nhà Singh, một cô bé ôm quyển vở bước qua ngưỡng cửa. Bà nội nghiêm nghị đang được mọi người chờ ý kiến. Còn ông nội thì chỉ muốn làm các cháu bật cười.</div>
+          <div style="margin-top:14px;font:700 19px Georgia,serif;letter-spacing:7px;color:#f8d29b">❀ ◇ ❀</div>
+          <div style="margin-top:13px">
+            <span style="display:inline-block;padding:5px 10px;margin:3px;border:1px solid #dbb481;border-radius:18px;background:#ffffff12;font:700 10px Inter,Arial,sans-serif;color:#ffe9cb">ERA–1A · NGÀY 01</span>
+            <span style="display:inline-block;padding:5px 10px;margin:3px;border:1px solid #9ac8b9;border-radius:18px;background:#ffffff12;font:700 10px Inter,Arial,sans-serif;color:#d5fff0">IF · ÔNG NỘI CÒN SỐNG</span>
+          </div>
+        </div>
+
+        <div style="padding:18px 16px 20px">
+          <div style="text-align:center;margin:1px 0 11px;color:#e8c79a;letter-spacing:1px;font:700 11px/1.5 Inter,Arial,sans-serif">❖ HAI NGƯỜI GIỮ MÁI NHÀ SINGH ❖</div>
+
+          <div style="padding:13px;margin:8px 0;border-radius:12px;border:1px solid #b99179;background:linear-gradient(115deg,#4e303a,#362939)">
+            <div style="font:700 15px/1.5 Georgia,serif;color:#ffe2b7">♛ Kalyani Devi Singh — Chính là bạn</div>
+            <div style="margin-top:5px;font:400 12.5px/1.75 Inter,Arial,sans-serif;color:#fae8df">Bà nội của Jagdish, người giữ nề nếp nhà Singh. Bạn tự quyết định từng câu nói, thái độ, sự nghiêm khắc và tình thương của bà. AI tuyệt đối không nhập vai hoặc hành động thay Kalyani.</div>
+          </div>
+
+          <div style="padding:13px;margin:8px 0;border-radius:12px;border:1px solid #d4af73;background:linear-gradient(115deg,#594338,#433b37)">
+            <div style="font:700 15px/1.5 Georgia,serif;color:#ffe1a7">♜ Dharamveer Singh — Người chồng còn sống</div>
+            <div style="margin-top:5px;font:400 12.5px/1.75 Inter,Arial,sans-serif;color:#fff1df">Ông nội khỏe mạnh, hơi khờ khạo, chân thành và rất thương vợ. Thích chơi trốn tìm, kể chuyện và chia bánh cho Anandi, Jagdish. Khi người ngoài xúc phạm gia đình, ông dễ bùng nổ và có thể lao vào xô xát; những người thân phải tìm cách can ngăn.</div>
+          </div>
+
+          <div style="text-align:center;margin:17px 0 10px;color:#e8c79a;letter-spacing:1px;font:700 11px/1.5 Inter,Arial,sans-serif">❀ NHỮNG NGƯỜI CHỜ Ở SÂN TRONG ❀</div>
+
+          <div style="padding:11px 12px;margin:8px 0;border-radius:11px;border:1px solid #8aac91;background:#2c4842">
+            <div style="font:700 14px Georgia,serif;color:#d5ffe4">Anandi — Cô bé mới đến</div>
+            <div style="margin-top:4px;font:400 12.5px/1.7 Inter,Arial,sans-serif;color:#eefcf3">Thông minh, hiếu kỳ, ham học. Vẫn còn nhớ cha mẹ ruột và chưa quen với nề nếp của dinh thự.</div>
+          </div>
+
+          <div style="padding:11px 12px;margin:8px 0;border-radius:11px;border:1px solid #a18cb0;background:#383347">
+            <div style="font:700 14px Georgia,serif;color:#f2dcff">Jagdish — Cháu trai được cưng chiều</div>
+            <div style="margin-top:4px;font:400 12.5px/1.7 Inter,Arial,sans-serif;color:#f3edff">Hiếu động, thích trêu Anandi và bám ông bà nội. Vừa tò mò về người bạn mới, vừa sợ mình bị chia bớt sự quan tâm.</div>
+          </div>
+
+          <div style="padding:11px 12px;margin:8px 0;border-radius:11px;border:1px solid #b49b77;background:#3c3540">
+            <div style="font:700 14px Georgia,serif;color:#ffe5bd">Bhairon · Sumitra · Basant · Sugna</div>
+            <div style="margin-top:4px;font:400 12.5px/1.7 Inter,Arial,sans-serif;color:#f5eaf2">Mỗi người một suy nghĩ về cách đón Anandi. Người chăm lo, người giữ phép tắc, người quan sát và người muốn làm dịu không khí.</div>
+          </div>
+
+          <div style="margin:17px 0 9px;text-align:center;font:700 11px Inter,Arial,sans-serif;letter-spacing:1.2px;color:#f2ca92">✦ MỞ ĐẦU CÂU CHUYỆN ✦</div>
+          <div style="padding:13px;border-left:4px solid #e7ba7f;border-radius:6px 12px 12px 6px;background:linear-gradient(130deg,#5a4039,#302d3a)">
+            <div style="font:700 12px/1.6 Georgia,serif;color:#ffe7b2">DINH THỰ SINGH · BUỔI CHIỀU</div>
+            <div style="margin-top:6px;font:400 12.5px/1.8 Inter,Arial,sans-serif;color:#fcefe4">Anandi đứng ôm quyển vở ở bậc thềm. Jagdish ló đầu từ sau cây cột. Dharamveer vừa khiêng một chiếc rương lớn mà chẳng hề mệt, lại háo hức rủ hai đứa chơi. Sumitra ngước nhìn Kalyani, chờ bà quyết định cô bé sẽ được đón tiếp thế nào.</div>
+          </div>
+
+          <div style="margin-top:14px;padding:11px 12px;border-radius:11px;border:1px dashed #cba46f;background:#2e2932;color:#ffe9d8;font:400 12.5px/1.75 Inter,Arial,sans-serif">
+            <span style="color:#ffd49a;font-weight:bold">🔒 QUY TẮC CỐT LÕI</span>
+            <div style="margin-top:5px">Bạn là bà Kalyani, AI chỉ điều khiển Dharamveer và các nhân vật khác. Không nói thay, không quyết định thay bạn. Anandi và Jagdish là trẻ nhỏ; các câu chuyện giữa hai bé chỉ là sinh hoạt, học tập và vui chơi phù hợp độ tuổi. Tương lai và bí mật của phim vẫn được khóa.</div>
+          </div>
+
+          <div style="margin:14px 0 6px;text-align:center;color:#efcea5;font:700 12px/1.7 Georgia,serif">“Trong nhà này, lời cuối cùng vẫn thuộc về bà.”</div>
+
+          <div class="mt-4 flex justify-center">
+            <button onclick="closeIntroModal()"
+              class="px-6 py-2.5 rounded-xl font-serif font-bold text-sm border transition hover:brightness-110 active:scale-95"
+              style="background: linear-gradient(145deg, #683343, #1d4e55); border-color: #e7ba7f; color: #fff2d8;">
+              Bước vào sân trong Dinh thự Singh →
+            </button>
+          </div>
+        </div>
+
+        <div style="padding:11px 12px;text-align:center;background:#171c26;border-top:1px solid #675448;font:700 10px/1.6 Inter,Arial,sans-serif;letter-spacing:1px;color:#dfc6a6">✦ GIA ĐÌNH · NỀ NẾP · TIẾNG CƯỜI · LỰA CHỌN ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. NGĂN KÉO SỔ GIA PHẢ, KÝ ỨC & 30 HẠT GIỐNG KHOẢNH KHẮC
+       ========================================================================= -->
+  <div id="drawer-lore-backdrop" onclick="closeLoreDrawer()" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-40"></div>
+  <aside id="drawer-lore" class="fixed top-0 right-0 h-full w-full max-w-[460px] z-50 translate-x-full transition-transform duration-300 flex flex-col border-l shadow-2xl"
+    style="background: var(--bg-surface); border-color: var(--border-gold);">
+    <!-- Header Drawer -->
+    <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-gold); background: var(--grad-royal);">
+      <div>
+        <h2 class="font-serif text-base font-bold text-[#fff0d0]">📖 Sổ Gia Phả & Tri Thức Nhà Singh</h2>
+        <p class="text-[11px] text-[#f5d5a6]/90 mt-0.5">Khóa ERA · Xưng hô lồng tiếng · Ký ức · 30 Hạt Giống</p>
+      </div>
+      <button onclick="closeLoreDrawer()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-[#fff0d0] flex items-center justify-center transition">✕</button>
+    </div>
+
+    <!-- 3 Tabs -->
+    <div class="flex border-b shrink-0 px-2 pt-1.5 gap-1" style="border-color: var(--border-subtle); background: var(--bg-surface-2);">
+      <button data-lore-tab="family" onclick="switchLoreTab('family')"
+        class="lore-tab flex-1 py-2.5 px-2 text-xs font-bold border-b-2 transition">Gia Phả &amp; Xưng Hô</button>
+      <button data-lore-tab="memory" onclick="switchLoreTab('memory')"
+        class="lore-tab flex-1 py-2.5 px-2 text-xs font-bold border-b-2 transition">Ký Ức &amp; Mốc ERA</button>
+      <button data-lore-tab="seeds" onclick="switchLoreTab('seeds')"
+        class="lore-tab flex-1 py-2.5 px-2 text-xs font-bold border-b-2 transition">30 Hạt Giống &amp; IF</button>
+    </div>
+
+    <!-- Nội dung Tabs -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+
+      <!-- TAB 1: GIA PHẢ & QUY ƯỚC XƯNG HÔ -->
+      <div id="lore-panel-family" class="space-y-4">
+        <div class="p-3.5 rounded-xl border space-y-1.5" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">🔒 Khóa Thời Kỳ Hiện Tại</h3>
+            <span id="lore-era-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#d3a56c]/20" style="color: var(--gold-light);">ERA-1A</span>
+          </div>
+          <p id="lore-era-lock-desc" class="text-xs leading-relaxed" style="color: var(--text-secondary);"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">✦ Hồ Sơ Thành Viên Dinh Thự Singh</h3>
+          <div id="family-cards-container" class="space-y-2"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border space-y-2" style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">◇ Quy Ước Xưng Hô Lồng Tiếng Việt</h3>
+          <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--text-secondary);">
+            <li><strong>Anandi · Jagdish · Sugna → Bà Kalyani:</strong> "cháu – bà nội / thưa bà"</li>
+            <li><strong>Bhairon · Sumitra · Basant → Bà Kalyani:</strong> "con – mẹ"</li>
+            <li><strong>Ông nội Dharamveer → Bà Kalyani:</strong> "tôi / ông – bà / bà nó"</li>
+            <li><strong>Anandi bé ↔ Jagdish bé:</strong> "tớ – cậu / mình – cậu" hoặc gọi tên</li>
+            <li><strong>Bhairon ↔ Sumitra:</strong> "anh – em" · <strong>Bhairon ↔ Basant:</strong> "em – anh"</li>
+            <li><strong>Khajaan &amp; Bhagwati → Bà Kalyani:</strong> "tôi / chúng tôi – thưa bà Kalyani"</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 2: SỔ KÝ ỨC PHIÊN CHƠI + BỘ CHỌN MỐC ERA -->
+      <div id="lore-panel-memory" class="hidden space-y-4">
+        <!-- Bộ chọn ERA -->
+        <div class="p-3.5 rounded-xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">✦ Chuyển Mốc Thời Kỳ (ERA)</h3>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Chuyển ERA sẽ tự động điều chỉnh danh sách nhân vật được phép xuất hiện và khóa spoiler tương lai.
+          </p>
+          <div id="era-selector-grid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">+ Thêm ký ức cốt truyện</span>
+            <button id="btn-extract-mem" onclick="extractMemoryWithAI()"
+              class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition hover:brightness-110"
+              style="border-color: var(--border-gold); color: var(--gold-warm); background: var(--bg-surface);">
+              ✨ Tự tóm tắt từ chat
+            </button>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Mọi mục đang bật sẽ tự động gửi kèm vào ngữ cảnh AI để các nhân vật luôn nhớ quyết định của bà Kalyani.
+          </p>
+          <select id="mem-category" class="w-full text-xs rounded-xl px-3 py-2 border outline-none"
+            style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="Quyết định của bà">Quyết định của bà Kalyani</option>
+            <option value="Nhánh IF">Sự kiện nhánh IF</option>
+            <option value="Quan hệ gia đình">Quan hệ gia đình</option>
+            <option value="Học tập & Nề nếp">Học tập &amp; Nề nếp</option>
+            <option value="Ông nội Dharamveer">Chuyện ông nội Dharamveer</option>
+          </select>
+          <textarea id="mem-content" rows="2" placeholder="Ví dụ: Bà Kalyani đã đồng ý cho Anandi mang vở đi học buổi sáng cùng Jagdish..."
+            class="w-full text-xs sm:text-sm rounded-xl px-3 py-2 border outline-none resize-none"
+            style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+          <button onclick="addMemory()" class="w-full py-2 rounded-xl font-serif font-bold text-xs border transition hover:brightness-110"
+            style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #fff0d0;">
+            Lưu vào Sổ Ký Ức
+          </button>
+        </div>
+
+        <div id="memory-list-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 3: 30 HẠT GIỐNG KHOẢNH KHẮC & 18 CẢNH RIÊNG ÔNG NỘI DHARAMVEER -->
+      <div id="lore-panel-seeds" class="hidden space-y-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">❀ 30 Hạt Giống &amp; 18 Cảnh Ông Nội Dharamveer</h3>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-seed-filter="all" onclick="setSeedFilter('all')" class="seed-filter-btn flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition">Tất cả (48)</button>
+            <button data-seed-filter="canon" onclick="setSeedFilter('canon')" class="seed-filter-btn flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition">30 Hạt Giống</button>
+            <button data-seed-filter="dharamveer" onclick="setSeedFilter('dharamveer')" class="seed-filter-btn flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition">♜ 18 Cảnh Ông Nội</button>
+          </div>
+          <input type="text" id="seed-search-input" oninput="renderSeedsList()" placeholder="Tìm theo tên, lệnh hoặc ERA (vd: ERA-1A, thả diều, cô giáo)..."
+            class="w-full text-xs rounded-xl px-3 py-2 border outline-none"
+            style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+          <div id="seeds-list-container" class="space-y-2 pt-1"></div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       6. NGĂN KÉO CÀI ĐẶT, KẾT NỐI AI (3 CHẾ ĐỘ) & XUẤT BẢN APP / VERCEL
+       ========================================================================= -->
+  <div id="drawer-settings-backdrop" onclick="closeSettingsDrawer()" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-40"></div>
+  <aside id="drawer-settings" class="fixed top-0 right-0 h-full w-full max-w-[430px] z-50 translate-x-full transition-transform duration-300 flex flex-col border-l shadow-2xl"
+    style="background: var(--bg-surface); border-color: var(--border-gold);">
+    <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-gold); background: var(--grad-royal);">
+      <div>
+        <h2 class="font-serif text-base font-bold text-[#fff0d0]">⚙️ Cài Đặt &amp; Xuất Bản App</h2>
+        <p class="text-[11px] text-[#f5d5a6]/90 mt-0.5">Độ dài thoại · 3 chế độ AI · Xuất bản Vercel / PWA</p>
+      </div>
+      <button onclick="closeSettingsDrawer()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-[#fff0d0] flex items-center justify-center transition">✕</button>
+    </div>
+
+    <!-- 2 Tabs Cài đặt -->
+    <div class="flex border-b shrink-0 px-2 pt-1.5 gap-1" style="border-color: var(--border-subtle); background: var(--bg-surface-2);">
+      <button data-settings-tab="general" onclick="switchSettingsTab('general')"
+        class="settings-tab flex-1 py-2.5 px-2 text-xs font-bold border-b-2 transition">⚙️ Thiết lập &amp; AI</button>
+      <button data-settings-tab="publish" onclick="switchSettingsTab('publish')"
+        class="settings-tab flex-1 py-2.5 px-2 text-xs font-bold border-b-2 transition">🚀 Xuất bản / Chia sẻ</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+
+      <!-- TAB 1: THIẾT LẬP & KẾT NỐI AI -->
+      <div id="settings-panel-general" class="space-y-4">
+        <!-- Độ dài & Văn phong lời thoại -->
+        <div class="p-4 rounded-2xl border space-y-3" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">🎭 Độ dài &amp; Chi tiết lời thoại</h3>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Mức độ chi tiết phản hồi NPC</label>
+            <select id="settings-depth-select" onchange="changeDialogueDepth(this.value)"
+              class="w-full text-xs rounded-xl px-3 py-2 border outline-none"
+              style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="medium">Vừa phải (300–500 từ — Nhịp gọn gàng)</option>
+              <option value="detailed">Chi tiết &amp; Nhiều thoại (600–1000 từ — Mặc định)</option>
+              <option value="novel">Rất dài — Tiểu thuyết phim (1000–1500 từ)</option>
+            </select>
+          </div>
+
+          <div class="pt-1">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold" style="color: var(--text-secondary);">Độ giàu cảm xúc / Sáng tạo (Temperature)</span>
+              <span id="temp-val-label" class="font-serif font-bold" style="color: var(--gold-light);">0.90</span>
+            </div>
+            <input type="range" id="input-temperature" min="0.5" max="1.15" step="0.05" value="0.9"
+              oninput="updateTemperaturePreview(this.value)" onchange="saveTemperature(this.value)"
+              class="w-full accent-[#d3a56c] cursor-pointer" />
+            <div class="flex justify-between text-[10px]" style="color: var(--text-muted);">
+              <span>0.50 (Bám sát nề nếp)</span>
+              <span>0.90 (Tự nhiên)</span>
+              <span>1.15 (Bay bổng)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giao diện & HUD -->
+        <div class="p-4 rounded-2xl border space-y-3" style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">✦ Giao diện &amp; Hiển thị</h3>
+
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold" style="color: var(--text-primary);">Chế độ Giấy Cổ Điển (Sáng)</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Chuyển giữa Đêm Hoàng Gia Haveli và Giấy Cổ Sáng</div>
+            </div>
+            <input type="checkbox" id="toggle-light-theme" onchange="toggleLightTheme(this.checked)" class="w-5 h-5 accent-[#d3a56c] cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 cursor-pointer pt-2 border-t" style="border-color: var(--border-subtle);">
+            <div>
+              <div class="text-xs font-semibold" style="color: var(--text-primary);">Hiển thị thanh HUD trên tiêu đề</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Anandi tin tưởng (%) &amp; Căng thẳng nhà (%)</div>
+            </div>
+            <input type="checkbox" id="toggle-show-hud" onchange="toggleHudVisibility(this.checked)" class="w-5 h-5 accent-[#d3a56c] cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- 3 Chế độ kết nối AI -->
+        <div class="p-4 rounded-2xl border space-y-3" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">🔑 Kết nối Gemini AI (3 Chế Độ)</h3>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Chế độ kết nối</label>
+            <select id="select-connection-mode" onchange="updateConnectionModeUI()"
+              class="w-full text-xs rounded-xl px-3 py-2 border outline-none"
+              style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="builtin">1. Mặc định (Chạy thử tích hợp sẵn tại đây)</option>
+              <option value="apikey">2. API Key cá nhân (Người chơi tự điền key miễn phí)</option>
+              <option value="proxy">3. Endpoint Proxy (/api/chat trên Vercel — không lộ key)</option>
+            </select>
+          </div>
+
+          <div id="conn-box-builtin" class="text-[11px] leading-relaxed p-2.5 rounded-xl border" style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-muted);">
+            Dùng trực tiếp môi trường chạy thử hiện tại mà không cần nhập API Key. Khi bạn đưa lên Vercel riêng, hãy chuyển sang <strong>Chế độ 2</strong> hoặc <strong>Chế độ 3</strong>.
+          </div>
+
+          <div id="conn-box-apikey" class="hidden space-y-2">
+            <label class="block text-xs font-semibold" style="color: var(--text-secondary);">Gemini API Key cá nhân</label>
+            <div class="flex gap-1.5">
+              <input type="password" id="input-api-key" placeholder="AIzaSy..."
+                class="flex-1 text-xs font-mono rounded-xl px-3 py-2 border outline-none"
+                style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+              <button onclick="toggleApiKeyMask()" class="px-2.5 py-2 rounded-xl border text-xs font-semibold"
+                style="border-color: var(--border-subtle); color: var(--text-secondary); background: var(--bg-surface);">Hiện</button>
+            </div>
+            <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+              Lấy miễn phí tại <strong>aistudio.google.com/apikey</strong>. Key chỉ lưu trong trình duyệt của từng người chơi.
+            </p>
+          </div>
+
+          <div id="conn-box-proxy" class="hidden space-y-2">
+            <label class="block text-xs font-semibold" style="color: var(--text-secondary);">Đường dẫn Proxy Endpoint</label>
+            <input type="text" id="input-proxy-url" placeholder="/api/chat"
+              class="w-full text-xs font-mono rounded-xl px-3 py-2 border outline-none"
+              style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);" />
+            <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+              Dành cho chủ web trên Vercel: người chơi mở link là chat ngay không cần nhập Key. Xem mã nguồn mẫu tại tab <strong>🚀 Xuất bản / Chia sẻ</strong>.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Mô hình Gemini</label>
+            <select id="select-model" class="w-full text-xs rounded-xl px-3 py-2 border outline-none"
+              style="background: var(--bg-input); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="gemini-3-flash-preview">gemini-3-flash-preview (Mặc định — Nhanh &amp; sâu thoại)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Tuỳ chọn khi dùng API Key riêng)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Văn phong tiểu thuyết — cần Key riêng)</option>
+            </select>
+          </div>
+
+          <button onclick="saveApiSettings()" class="w-full py-2 rounded-xl font-serif font-bold text-xs border transition hover:brightness-110"
+            style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #fff0d0;">
+            Lưu cấu hình AI
+          </button>
+        </div>
+
+        <!-- Sao lưu & Khôi phục -->
+        <div class="p-4 rounded-2xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">💾 Lưu trữ phiên chơi</h3>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Lịch sử trò chuyện, 2 chỉ số HUD, ký ức và mốc ERA được tự động lưu vào trình duyệt.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportSaveJSON()" class="py-2 px-3 rounded-xl text-xs font-semibold border transition hover:brightness-110"
+              style="border-color: var(--border-gold); background: var(--bg-surface); color: var(--gold-light);">
+              ⬇ Xuất bản lưu
+            </button>
+            <button onclick="document.getElementById('import-file-input').click()" class="py-2 px-3 rounded-xl text-xs font-semibold border transition hover:brightness-110"
+              style="border-color: rgba(138, 200, 180, 0.55); background: var(--bg-surface); color: #9ce6cd;">
+              ⬆ Nhập bản lưu
+            </button>
+          </div>
+          <button onclick="confirmResetSession()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold border border-red-400/40 bg-red-950/30 hover:bg-red-900/40 text-red-300 transition mt-1">
+            ↺ Khởi động lại về Ngày 01 (ERA-1A)
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: HƯỚNG DẪN XUẤT BẢN APP (VERCEL & PWA) -->
+      <div id="settings-panel-publish" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-light);">🌐 Bước 1 · Đưa lên Vercel (Miễn phí)</h3>
+          <ol class="text-xs space-y-2 leading-relaxed list-decimal list-inside" style="color: var(--text-secondary);">
+            <li>Tạo thư mục mới trên máy tính (ví dụ <code>dinh-thu-singh</code>) và lưu tệp HTML này với tên <code>index.html</code>.</li>
+            <li>Đưa thư mục lên <strong>GitHub</strong> (hoặc kéo thả vào <strong>Vercel</strong> / <strong>Netlify Drop</strong>).</li>
+            <li>Bạn sẽ nhận ngay đường link dạng <code>https://ten-app.vercel.app</code> để gửi cho bạn bè chơi trên mọi điện thoại &amp; máy tính.</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded-2xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: rgba(138, 200, 180, 0.55);">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: #9ce6cd;">📱 Bước 2 · Cài thành App trên Điện Thoại (PWA)</h3>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Trang web đã tích hợp sẵn <strong>Manifest PWA &amp; biểu tượng Vương miện Rajasthan</strong> để chạy toàn màn hình như ứng dụng thật:
+          </p>
+          <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--text-secondary);">
+            <li><strong>Trên iPhone (Safari):</strong> Mở link Vercel → nhấn nút <em>Chia sẻ (↑)</em> → chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong>.</li>
+            <li><strong>Trên Android (Chrome):</strong> Mở link Vercel → nhấn dấu <em>⋮</em> góc phải → chọn <strong>Cài đặt ứng dụng / Thêm vào màn hình chính</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl border space-y-2.5" style="background: var(--bg-surface-2); border-color: var(--border-gold);">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-xs font-bold uppercase tracking-wider" style="color: var(--gold-warm);">🛡️ Bước 3 · Cho bạn bè chơi không cần nhập Key</h3>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Có 2 cách khi chia sẻ link Vercel:
+          </p>
+          <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--text-secondary);">
+            <li><strong>Cách A (Dễ nhất):</strong> Mỗi người chơi tự vào ⚙️ Cài đặt → chọn <em>Chế độ 2 (API Key cá nhân)</em> và dán key miễn phí của họ.</li>
+            <li><strong>Cách B (Chuyên nghiệp):</strong> Tạo thêm file <code>api/chat.js</code> trong thư mục dự án Vercel, đặt biến môi trường <code>GEMINI_API_KEY</code> trên Vercel Dashboard, rồi đổi mặc định sang <em>Chế độ 3 (/api/chat)</em> để ai bấm link cũng chơi ngay!</li>
+          </ul>
+          <pre id="vercel-proxy-snippet" class="text-[10.5px] font-mono p-3 rounded-xl overflow-x-auto border leading-relaxed"
+            style="background: var(--bg-input); border-color: var(--border-subtle); color: #f5d5a6;">export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { model = 'gemini-3-flash-preview', payload } = req.body;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await r.json();
+  res.status(r.status).json(data);
+}</pre>
+          <button onclick="copyProxySnippet()" class="w-full py-2 rounded-xl text-xs font-bold border transition hover:brightness-110"
+            style="border-color: var(--border-gold); background: var(--bg-surface); color: var(--gold-light);">
+            ⧉ Sao chép mã nguồn api/chat.js cho Vercel
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       7. MODAL CHỈNH SỬA TIN NHẮN & HỘP THOẠI XÁC NHẬN (KHÔNG DÙNG ALERT/CONFIRM)
+       ========================================================================= -->
+  <div id="modal-edit" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl border overflow-hidden shadow-2xl" style="background: var(--bg-surface); border-color: var(--border-gold);">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle); background: var(--grad-royal);">
+        <h3 id="modal-edit-title" class="font-serif text-sm sm:text-base font-bold text-[#fff0d0]">Chỉnh sửa tin nhắn</h3>
+        <button onclick="closeEditModal()" class="text-[#fff0d0]/80 hover:text-white">✕</button>
+      </div>
+      <div class="p-4">
+        <textarea id="modal-edit-textarea" rows="8"
+          class="w-full text-sm rounded-xl p-3 border outline-none leading-relaxed"
+          style="background: var(--bg-input); border-color: var(--border-gold); color: var(--text-primary);"></textarea>
+      </div>
+      <div class="px-5 py-3 border-t flex items-center justify-end gap-2" style="border-color: var(--border-subtle); background: var(--bg-surface-2);">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border"
+          style="border-color: var(--border-subtle); color: var(--text-secondary);">Huỷ</button>
+        <button id="modal-edit-save-btn" onclick="commitEditMessage(false)" class="px-4 py-2 rounded-xl text-xs font-semibold border"
+          style="border-color: var(--border-gold); color: var(--gold-light); background: var(--bg-surface);">Lưu chỉnh sửa</button>
+        <button id="modal-edit-resend-btn" onclick="commitEditMessage(true)" class="hidden px-4 py-2 rounded-xl font-serif font-bold text-xs border"
+          style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #fff0d0;">Lưu & Gửi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl border p-5 text-center space-y-4 shadow-2xl" style="background: var(--bg-surface); border-color: var(--border-gold);">
+      <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-2xl border"
+        style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #ffe9cb;">♛</div>
+      <div>
+        <h3 id="confirm-title" class="font-serif text-base font-bold" style="color: var(--gold-light);">Xác nhận</h3>
+        <p id="confirm-desc" class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color: var(--text-muted);"></p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold border"
+          style="border-color: var(--border-subtle); color: var(--text-secondary); background: var(--bg-surface-2);">Huỷ bỏ</button>
+        <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl font-serif font-bold text-xs border"
+          style="background: var(--grad-royal); border-color: var(--border-gold-strong); color: #fff0d0;">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nổi -->
+  <div id="toast" class="hidden fixed bottom-28 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border shadow-xl backdrop-blur"
+    style="background: rgba(28, 21, 35, 0.94); border-color: #d3a56c; color: #fff0d0;"></div>
+
+  <!-- Input file ẩn nhập bản lưu JSON -->
+  <input type="file" id="import-file-input" accept="application/json" class="hidden" onchange="handleImportJSON(event)" />
+
+  <script>
+    /* =========================================================================
+       1. HẰNG SỐ, DỮ LIỆU THẾ GIỚI, ERA, 30 HẠT GIỐNG, 18 CẢNH ÔNG NỘI & LỆNH
+       ========================================================================= */
+    const STORAGE_KEY = 'balika_vadhu_kalyani_if_dharamveer_v2';
+
+    const HOUSE_COMMANDS = [
+      '/nguoi-nha', '/bua-an', '/pha-tra', '/kiem-tra-nenep',
+      '/cho-jagdish-noi', '/noi-chuyen-anandi', '/gap-rieng',
+      '/tham-quan', '/cham-lai', '/chuyen-ngay', '/khoa-tuong-lai'
+    ];
+
+    const DHARAMVEER_COMMANDS = [
+      '/goi-ong-noi', '/ong-choi-voi-chau', '/ong-va-ba', '/ong-ke-chuyen',
+      '/ong-sua-ghe', '/ong-di-cho', '/ong-tha-dieu', '/ong-an-banh',
+      '/ong-noi-gian', '/ong-bao-ve-anandi', '/ong-bao-ve-kalyani'
+    ];
+
+    const DIALOGUE_DEPTH_PROFILES = {
+      medium: {
+        label: 'Vừa phải (300–500 từ)',
+        wordRange: '300–500 từ',
+        npcRange: '2–3 NPC',
+        instruction: 'Viết mạch lạc, sinh động khoảng 300–500 từ với 2–3 NPC tương tác rõ nét. Mỗi NPC có 1–2 câu thoại đầy đặn kèm hành động chi tiết trong ngoặc đơn.'
+      },
+      detailed: {
+        label: 'Chi tiết & Nhiều thoại (600–1000 từ)',
+        wordRange: '600–1000 từ',
+        npcRange: '2–4 NPC',
+        instruction: 'VIẾT RẤT CHI TIẾT, GIÀU LỜI THOẠI VÀ CHẤT ĐIỆN ẢNH (600–1000 từ). Cho 2–4 NPC đang có mặt tương tác sống động không chỉ thưa chuyện với Bà Kalyani mà còn ĐỐI ĐÁP QUA LẠI, thì thầm, phản biện, trêu đùa hoặc đỡ lời lẫn nhau (ví dụ: Jagdish tranh lời với Anandi, ông nội Dharamveer chen vào đùa ngây ngô, Sumitra nhẹ nhàng dỗ dành, Bhairon giải thích có lý lẽ, Basant cau mày giữ nề nếp). Mỗi NPC nói nhiều câu đầy đặn, có nhịp điệu và cảm xúc thật, đi kèm miêu tả cụ thể ánh mắt, dáng đứng, bàn tay, âm thanh và nắng gió dinh thự trong ngoặc đơn (...).'
+      },
+      novel: {
+        label: 'Rất dài — Tiểu thuyết phim (1000–1500 từ)',
+        wordRange: '1000–1500 từ',
+        npcRange: '3–5 NPC',
+        instruction: 'VIẾT PHONG CÁCH TIỂU THUYẾT PHIM TRUYỀN HÌNH CỰC KỲ CÔNG PHU VÀ NHIỀU THOẠI (1000–1500 từ). Dựng không gian haveli giàu giác quan (ánh nắng Rajasthan, tiếng vòng tay, mùi trà gừng, hơi ấm gian bếp, bước chân trên nền đá). Cho 3–5 NPC đối thoại liên hoàn nhiều lượt với nhau thành một phân cảnh dài sống động, đầy đủ sắc thái tâm lý, những màn cãi nhỏ hồn nhiên của trẻ con, lời đùa khờ khạo của ông nội Dharamveer và những tranh luận tinh tế giữa người lớn — sau cùng lắng lại chờ quyết định tối cao của Bà Kalyani.'
+      }
+    };
+
+    const FAMILY_PROFILES = [
+      {
+        name: '♛ Kalyani Devi Singh (Dadisa) — CHÍNH LÀ BẠN',
+        role: 'Trưởng bối nhà Singh · Người chơi toàn quyền',
+        color: '#b99179',
+        desc: 'Vợ ông Dharamveer (nhánh IF), mẹ ruột Bhairon, mẹ nuôi Basant, bà nội Jagdish & Sugna. AI tuyệt đối không viết lời nói, hành động, suy nghĩ hay cảm xúc thay bạn.'
+      },
+      {
+        name: '♜ Dharamveer Singh — Ông nội còn sống (IF)',
+        role: 'Chồng Kalyani · Cha Bhairon · Cha nuôi Basant',
+        color: '#d4af73',
+        desc: 'Khỏe mạnh vượt tuổi già, hơi khờ khạo đáng mến, thích chơi trốn tìm/thả diều/chia bánh với các cháu và cực kỳ yêu thương, tôn trọng vợ. Rất nóng nảy nếu người ngoài xúc phạm gia đình (nhưng không đánh người nhà hay trẻ con).'
+      },
+      {
+        name: '❀ Anandi — Cháu dâu nhí (8 tuổi)',
+        role: 'Con gái Khajaan & Bhagwati',
+        color: '#78bfa7',
+        desc: 'Thông minh, tò mò, ham học, có lòng tự trọng và nhớ cha mẹ ruột. Gọi Kalyani là "bà nội / thưa bà", chơi với Jagdish như bạn đồng trang lứa ("tớ – cậu").'
+      },
+      {
+        name: '◇ Jagdish (Jagya) — Cháu trai được cưng (8 tuổi)',
+        role: 'Con trai Bhairon & Sumitra · Em Sugna',
+        color: '#a18cb0',
+        desc: 'Hiếu động, thích chơi hơn làm bài, hay mè nheo bà nội và dễ ghen nhẹ khi phải chia sẻ sự chú ý, nhưng cũng tốt bụng và có thể thành bạn thân với Anandi.'
+      },
+      {
+        name: '▣ Bhairon Singh — Con trai ruột',
+        role: 'Chồng Sumitra · Cha Sugna & Jagdish',
+        color: '#d3a56c',
+        desc: 'Điềm tĩnh, kính trọng mẹ nhưng có chính kiến rõ ràng; thương Anandi như con gái và thường khéo léo khuyên mẹ khi có điều bất công.'
+      },
+      {
+        name: '❀ Sumitra Singh — Con dâu hiền hậu',
+        role: 'Vợ Bhairon · Mẹ Sugna & Jagdish',
+        color: '#e5989b',
+        desc: 'Nhân hậu, đảm đang bếp núc, thương xót Anandi xa cha mẹ ruột; luôn giữ lễ với mẹ chồng nhưng sẵn sàng lên tiếng bảo vệ con trẻ.'
+      },
+      {
+        name: '❖ Basant (Vasant) Singh — Con trai lớn (Con nuôi)',
+        role: 'Anh của Bhairon trong gia đình',
+        color: '#c98a5b',
+        desc: 'Nóng tính, coi trọng nề nếp và thể diện gia tộc. (Bí mật huyết thống với Mahavir Singh bị khóa ở giai đoạn đầu.)'
+      },
+      {
+        name: '✦ Sugna Singh — Cháu gái lớn',
+        role: 'Chị gái Jagdish · Con Bhairon & Sumitra',
+        color: '#9db4c0',
+        desc: 'Nhẹ nhàng, biết quan sát người lớn, hay chăm sóc và bênh vực Anandi, đồng thời nhắc nhở cậu em Jagdish tinh nghịch.'
+      },
+      {
+        name: '🌿 Khajaan & Bhagwati — Cha mẹ ruột Anandi',
+        role: 'Thông gia nhà Singh',
+        color: '#88b378',
+        desc: 'Cư xử kính trọng với bà Kalyani theo lễ thông gia, luôn thương nhớ và thấp thỏm lo cho cuộc sống, việc học của con gái.'
+      }
+    ];
+
+    const ERA_DEFINITIONS = {
+      'ERA-1A': {
+        code: 'ERA-1A',
+        badge: 'ERA–1A · NGÀY 01',
+        title: 'Cô dâu nhí mới về nhà Singh',
+        lockSummary: 'Anandi và Jagdish còn nhỏ (8 tuổi). Có mặt: Dharamveer (IF), Bhairon, Sumitra, Basant, Sugna, Jagdish, Anandi. Chưa có Gehna/Nandu, khóa toàn bộ nhân vật và bi kịch tương lai (Gauri, Ganga, Shiv, Nandini, bí mật Basant).'
+      },
+      'ERA-1B': {
+        code: 'ERA-1B',
+        badge: 'ERA–1B · TUỔI THƠ',
+        title: 'Đời sống tuổi thơ & nề nếp dinh thự',
+        lockSummary: 'Anandi đã dần quen nhà Singh, có bạn Phooli, cô giáo Teacherji; có thể mở tuyến Gehna làm dâu Basant và bé Nandu theo đúng tiến trình. Vẫn khóa Gauri, Ganga, Shiv và Nandini.'
+      },
+      'ERA-2': {
+        code: 'ERA-2',
+        badge: 'ERA–2 · THIẾU NIÊN',
+        title: 'Thiếu niên, học hành & đổi thay',
+        lockSummary: 'Anandi và Jagdish bước vào tuổi thiếu niên/trưởng thành sớm; Jagdish đi học xa. Có thể mở hồ sơ gia đình, chuyện học hành và tuyến Sugna – Shyam nếu phù hợp mốc.'
+      },
+      'ERA-3': {
+        code: 'ERA-3',
+        badge: 'ERA–3 · RẠN NỨT',
+        title: 'Khủng hoảng hôn nhân & tự lập',
+        lockSummary: 'Jagdish học y ở thành phố và nảy sinh quan hệ với Gauri; Anandi dần khẳng định bản lĩnh và tiếng nói riêng trong gia đình Singh.'
+      },
+      'ERA-4': {
+        code: 'ERA-4',
+        badge: 'ERA–4 · BƯỚC NGOẶT',
+        title: 'Shiv Shekhar, Ganga & đổi mới',
+        lockSummary: 'Anandi trưởng thành gặp công chức Shiv Shekhar và gia đình Shekhar; Jagdish giúp đỡ mẹ con Ganga (bé Mannu); Bà Kalyani có thể thử học chữ và bảo vệ phụ nữ.'
+      },
+      'ERA-5': {
+        code: 'ERA-5',
+        badge: 'ERA–5 · THẾ HỆ SAU',
+        title: 'Con cái, Amol & song sinh Nandini – Shivam',
+        lockSummary: 'Mốc thế hệ con cháu trưởng thành hơn: bé Amol, cặp song sinh Nandini – Shivam, Mannu & Abhi. Tuyệt đối không tự gây thương vong cho nhân vật người chơi.'
+      },
+      'ERA-6-IF': {
+        code: 'ERA-6-IF',
+        badge: 'ERA–6-IF · TRƯỜNG THỌ',
+        title: 'Nhánh IF: Ông bà nội sống thọ bên con cháu',
+        lockSummary: 'Nhánh IF khác nguyên tác: Bà Kalyani và ông Dharamveer vẫn khỏe mạnh, quây quần chứng kiến thế hệ con cháu trưởng thành trong dinh thự Singh.'
+      }
+    };
+
+    // 30 Hạt giống khoảnh khắc từ Kho Tri Thức V3 + 18 Gợi ý cảnh riêng cho Ông nội Dharamveer
+    const SCENE_SEEDS = [
+      { id: '01', group: 'canon', era: 'ERA-1A', title: '01. Bữa sáng đầu tiên của Anandi', desc: 'Jagdish xin thêm bánh, Anandi muốn mang vở, Sumitra chờ bà quyết định.' },
+      { id: '02', group: 'canon', era: 'ERA-1A', title: '02. Lần đầu Anandi ngủ lại nhà Singh', desc: 'Anandi nhớ cha mẹ lúc tối muộn; người lớn đưa ra những cách an ủi khác nhau.' },
+      { id: '03', group: 'canon', era: 'ERA-1A', title: '03. Bài tập khó của Jagdish', desc: 'Anandi giải nhanh hơn khiến Jagdish tự ái; cả hai nhìn sang bà nội.' },
+      { id: '04', group: 'canon', era: 'ERA-1A', title: '04. Cô giáo đến trước cổng dinh thự', desc: 'Teacherji xin gặp bà Kalyani và Bhairon để bàn chuyện cho Anandi đến lớp.' },
+      { id: '05', group: 'canon', era: 'ERA-1A', title: '05. Mất chiếc hộp bánh lễ', desc: 'Hộp bánh cúng biến mất trong bếp; mấy đứa trẻ và ông nội cùng đi tìm manh mối.' },
+      { id: '06', group: 'canon', era: 'ERA-1A', title: '06. Nhà Khajaan – Bhagwati tới thăm', desc: 'Cha mẹ ruột Anandi mang quà quê sang thăm và thấp thỏm hỏi thăm con gái.' },
+      { id: '07', group: 'canon', era: 'ERA-1A', title: '07. Thương nhân vải đến sân trong', desc: 'Người bán vải mang nhiều xấp sari sặc sỡ đến dinh thự; cả nhà xúm vào xem.' },
+      { id: '08', group: 'canon', era: 'ERA-1A', title: '08. Bữa cơm đổi luật nhà Singh', desc: 'Không khí bàn ăn khi bà chủ nhà muốn điều chỉnh một quy tắc lâu đời.' },
+      { id: '09', group: 'canon', era: 'ERA-1B', title: '09. Tập hát trong sân (Gehna)', desc: 'Gehna muốn cất tiếng hát trong buổi chiều rảnh; Basant cau mày phản đối.' },
+      { id: '10', group: 'canon', era: 'ERA-1B', title: '10. Bé Nandu bị sốt nhẹ', desc: 'Cả nhà lo lắng chăm sóc bé Nandu và tìm thầy thuốc.' },
+      { id: '11', group: 'canon', era: 'ERA-1B', title: '11. Sugna xin phép gặp người quen', desc: 'Nhu cầu riêng tư của cháu gái lớn chạm trán nề nếp gia đình.' },
+      { id: '12', group: 'canon', era: 'ERA-1B', title: '12. Khách mời Shyam tới nhà', desc: 'Lời chào lễ phép của Shyam và ánh mắt quan sát của các thành viên.' },
+      { id: '13', group: 'canon', era: 'ERA-1B', title: '13. Anandi và bạn thân Phooli muốn đến trường', desc: 'Hai bé gái rủ nhau xin phép người lớn cho đi học cùng lớp.' },
+      { id: '14', group: 'canon', era: 'ERA-1B', title: '14. Bà nội xem quyển vở của Anandi (IF)', desc: 'Một khoảnh khắc nhỏ có thể mở ra thay đổi lớn trong nhận thức.' },
+      { id: '15', group: 'canon', era: 'ERA-2',  title: '15. Hồ sơ cũ về thân thế Basant', desc: 'Một manh mối cũ liên quan Mahavir khiến người lớn trong nhà suy nghĩ.' },
+      { id: '16', group: 'canon', era: 'ERA-2',  title: '16. Lá thư Jagdish gửi từ thành phố', desc: 'Cả nhà quây quần đọc thư Jagdish gửi về từ nơi học xa.' },
+      { id: '17', group: 'canon', era: 'ERA-2',  title: '17. Gehna tự chọn bài hát ngày lễ', desc: 'Cuộc trao đổi đầy tự trọng của Gehna trước buổi lễ hội.' },
+      { id: '18', group: 'canon', era: 'ERA-4',  title: '18. Ngày bà Kalyani thử học chữ', desc: 'Các cháu hào hứng làm "thầy cô" hướng dẫn bà nội tập viết.' },
+      { id: '19', group: 'canon', era: 'ERA-3',  title: '19. Jagdish trở về với chuyện khó nói', desc: 'Không khí nặng trĩu khi chuyện giữa Jagdish và Gauri dần lộ rõ.' },
+      { id: '20', group: 'canon', era: 'ERA-3',  title: '20. Cuộc trò chuyện riêng với Anandi trưởng thành', desc: 'Hai bà cháu ngồi bên hiên nói về tương lai và quyền tự quyết.' },
+      { id: '21', group: 'canon', era: 'ERA-4',  title: '21. Gặp công chức Shiv lần đầu', desc: 'Shivraj Shekhar đến Jaitsar giải quyết công vụ, ứng xử điềm đạm và tôn trọng.' },
+      { id: '22', group: 'canon', era: 'ERA-4',  title: '22. Chuẩn bị lễ cưới Anandi – Shiv', desc: 'Dinh thự Singh rộn ràng chuẩn bị nghi lễ với nhiều cảm xúc đan xen.' },
+      { id: '23', group: 'canon', era: 'ERA-4',  title: '23. Ganga đến xin nơi trú ẩn an toàn', desc: 'Jagdish muốn giúp mẹ con Ganga; Sumitra lo ngại rắc rối từ Ratan.' },
+      { id: '24', group: 'canon', era: 'ERA-4',  title: '24. Sanchi tới dự lễ tại dinh thự', desc: 'Khách từ nhà Shekhar ghé thăm, vài bất đồng nhỏ về nếp sống bắt đầu nảy sinh.' },
+      { id: '25', group: 'canon', era: 'ERA-4',  title: '25. Gehna và thầy nhạc Niranjan', desc: 'Buổi trao đổi âm nhạc trang trọng tại sân trong nhà Singh.' },
+      { id: '26', group: 'canon', era: 'ERA-5',  title: '26. Bữa cơm hai anh em Mannu – Abhi', desc: 'Khoảnh khắc ấm áp và bài học công bằng trong đại gia đình.' },
+      { id: '27', group: 'canon', era: 'ERA-5',  title: '27. Con nuôi Amol lần đầu về dinh thự', desc: 'Anandi và Shiv đưa bé Amol về ra mắt gia đình Singh.' },
+      { id: '28', group: 'canon', era: 'ERA-5',  title: '28. Một manh mối nhỏ về bé Nandini', desc: 'Gia đình bình tĩnh họp bàn xác minh một đầu mối vừa nhận được.' },
+      { id: '29', group: 'canon', era: 'ERA-1A', title: '29. Phòng chiếu ký ức (Nhánh IF)', desc: 'Một căn phòng IF đặc biệt cho phép bà Kalyani tự chọn mở từng cuộn ký ức tương lai.' },
+      { id: '30', group: 'canon', era: 'ERA-6-IF', title: '30. Tương lai bà sống thọ bên con cháu (IF)', desc: 'Hai ông bà Kalyani – Dharamveer quây quần bên thế hệ cháu chắt trưởng thành.' },
+      // 18 Gợi ý cảnh riêng cho Ông nội Dharamveer (Mọi ERA)
+      { id: 'DH-01', group: 'dharamveer', era: 'ERA-1A', title: '♜ 01. /goi-ong-noi — Gọi ông nội Dharamveer', desc: 'Ông nội trả lời vang từ góc sân ông đang bận bịu, chạy lạch bạch tới hỏi vợ cần gì.' },
+      { id: 'DH-02', group: 'dharamveer', era: 'ERA-1A', title: '♜ 02. /ong-choi-voi-chau — Chơi trốn tìm với cháu', desc: 'Ông Dharamveer bày trò trốn tìm với Jagdish và Anandi nhưng thân hình cao lớn lại trốn lộ cả vạt áo.' },
+      { id: 'DH-03', group: 'dharamveer', era: 'ERA-1A', title: '♜ 03. /ong-va-ba — Ông nội pha trà hỏi thăm vợ', desc: 'Ông tự tay bưng tách trà nóng hổi đặt trước mặt bà Kalyani, ríu rít kể chuyện ngoài vườn.' },
+      { id: 'DH-04', group: 'dharamveer', era: 'ERA-1A', title: '♜ 04. /ong-ke-chuyen — Kể chuyện cổ nhớ lẫn lộn', desc: 'Ông kể chuyện ngày xưa nhưng nhớ nhầm tên nhân vật khiến Anandi và Jagdish liên tục hỏi vặn.' },
+      { id: 'DH-05', group: 'dharamveer', era: 'ERA-1A', title: '♜ 05. /ong-sua-ghe — Khuân chiếc ghế gỗ nặng trịch', desc: 'Ông tự hào một tay nhấc bổng chiếc ghế gỗ lớn sửa lại rồi ngớ người nhận ra mình đặt nhầm chỗ.' },
+      { id: 'DH-06', group: 'dharamveer', era: 'ERA-1A', title: '♜ 06. /ong-di-cho — Mua bánh ngọt quá tay', desc: 'Ông đi chợ mang về cả thúng bánh ngọt đủ cho nửa làng rồi cười hì hì giấu sau lưng bị Sumitra bắt gặp.' },
+      { id: 'DH-07', group: 'dharamveer', era: 'ERA-1A', title: '♜ 07. /ong-tha-dieu — Thả diều cùng Anandi & Jagdish', desc: 'Ông hăng hái hướng dẫn hai cháu thả diều ngoài sân thượng nhưng con diều lại vướng tít lên cành cây.' },
+      { id: 'DH-08', group: 'dharamveer', era: 'ERA-1A', title: '♜ 08. /ong-day-hoc — Ông thử làm thầy giáo', desc: 'Ông nghiêm trang ngồi dạy chữ cho hai cháu nhưng bị Anandi hỏi phép tính khiến ông gãi đầu bối rối.' },
+      { id: 'DH-09', group: 'dharamveer', era: 'ERA-1A', title: '♜ 09. /ong-gap-khach — Tiếp chuyện khách lạ ngây ngô', desc: 'Một vị khách ghé dinh thự, ông niềm nở pha trà và đặt những câu hỏi thật thà đến mức Bhairon phải mỉm cười.' },
+      { id: 'DH-10', group: 'dharamveer', era: 'ERA-1A', title: '♜ 10. /ong-noi-gian — Nổi nóng khi nhà bị xúc phạm', desc: 'Một kẻ ngoài cổng buông lời vu khống nhà Singh khiến ông Dharamveer sầm mặt đứng bật dậy, gằn giọng lao ra.' },
+      { id: 'DH-11', group: 'dharamveer', era: 'ERA-1A', title: '♜ 11. /ong-bao-ve-anandi — Bênh vực Anandi trước lời đồn', desc: 'Có người làng xì xầm chê bai cô bé mới về, ông lập tức bước ra lên tiếng bảo vệ cháu dâu nhỏ.' },
+      { id: 'DH-12', group: 'dharamveer', era: 'ERA-1A', title: '♜ 12. /ong-bao-ve-kalyani — Bảo vệ danh dự vợ', desc: 'Một người khách lớn tiếng nói lời bất kính với bà Kalyani; ông đập bàn gầm lên làm cả sân nín lặng.' },
+      { id: 'DH-13', group: 'dharamveer', era: 'ERA-1A', title: '♜ 13. /ong-nguoi-la — Hiểu nhầm lời nói đùa ngoài ngõ', desc: 'Người làng nói đùa quá trớn làm ông tưởng thật định xắn tay áo; Bhairon và trẻ nhỏ phải chạy ra giải thích.' },
+      { id: 'DH-14', group: 'dharamveer', era: 'ERA-1A', title: '♜ 14. /ong-xin-loi — Học cách nhận lỗi sau cơn nóng', desc: 'Sau một lần lỡ nóng nảy quá tay, ông cúi đầu gãi râu tìm cách xin lỗi và chờ xem bà Kalyani có giận không.' },
+      { id: 'DH-15', group: 'dharamveer', era: 'ERA-1A', title: '♜ 15. /ong-hoc-binh-tinh — Cả nhà tập cho ông đếm tới mười', desc: 'Bhairon và Anandi bày cách đếm tới mười mỗi khi ông bực bội; ông làm theo rất nghiêm túc nhưng đếm nhảy cóc.' },
+      { id: 'DH-16', group: 'dharamveer', era: 'ERA-1A', title: '♜ 16. /ong-an-banh — Cuộc thi ăn bánh với Jagdish', desc: 'Ông thách đấu Jagdish xem ai ăn bánh nhanh hơn nhưng cuối cùng Anandi lại dùng mẹo thông minh thắng giải.' },
+      { id: 'DH-17', group: 'dharamveer', era: 'ERA-1A', title: '♜ 17. /ong-nhin-anh-cu — Xem lại kỷ vật ngày trẻ cùng vợ', desc: 'Ông tìm thấy chiếc khăn cũ và vài kỷ vật ngày xưa, cẩn thận mang tới bên hiên chờ bà Kalyani xem cùng.' },
+      { id: 'DH-18', group: 'dharamveer', era: 'ERA-1A', title: '♜ 18. /ong-cung-anandi-chuyen-nha — Anandi hiểu tính ông nội', desc: 'Anandi trò chuyện với ông về chuyện vừa hiền vừa nóng nảy, mở ra cuộc tâm sự ấm áp giữa hai ông cháu.' }
+    ];
+
+    /* =========================================================================
+       2. TIN NHẮN MỞ ĐẦU CÔNG PHU, GIÀU LỜI THOẠI (ERA-1A · NGÀY 01 · ZERO KIỂM SOÁT KALYANI)
+       ========================================================================= */
+    const INITIAL_OPENING_TEXT = `<kalscene>Buổi chiều nắng dịu nghiêng qua mái vòm chạm khắc của dinh thự nhà Singh (Badi Haveli) tại thị trấn Jaitsar, bang Rajasthan. Hơi nắng cuối ngày hắt sắc vàng mật lên nền đá sân trong vừa được tưới nước mát, quyện cùng hương hoa nhài từ gian thờ và mùi bánh ngọt còn ấm thoảng ra từ gian bếp. Gần bậc thềm rộng, những chiếc khăn phủ mới, vài hòm vải nhỏ buộc dây gọn gàng và một khay đồng đựng mấy ly nước mát đã được dọn sẵn.</kalscene>
+<kalarrival>Anandi — cô bé tám tuổi mặc bộ lễ phục truyền thống còn vương chút bụi đường — đứng nép gần bậc thềm, hai bàn tay bé xíu ôm chặt một quyển vở giấy bìa nâu vào trước ngực. Đôi mắt to tròn của em vừa còn nét nhớ nhà phảng phất, vừa không giấu nổi sự tò mò khi nhìn quanh khoảng sân cao rộng xa lạ. Cách đó không xa, Jagdish thò nửa người ra khỏi cây cột gỗ lớn, hai chân đung đưa đầy hiếu động. Ngay bên cạnh, ông nội Dharamveer vừa dùng đúng một tay nhấc bổng chiếc rương gỗ nặng trịch đặt gọn lên bậc hiên mà chẳng hề thở dốc, cười khà khà vỗ bụi trên vai áo kurta.</kalarrival>
+<kalvoices>Dharamveer: (Đặt chiếc rương xuống nhẹ như không, phủi tay rồi khom lưng cười tít mắt nhìn Anandi, xong quay ngay sang hướng bà Kalyani với vẻ hào hứng chân thành) "Chà, chiếc rương này nhẹ hều ấy mà! Tưởng thế nào, tôi còn tưởng bên trong giấu hẳn cả tảng đá chứ! Này cháu gái nhỏ, đi đường xa chắc mỏi chân lắm rồi phải không? Chờ một chút nhé, lát nữa ông nội dẫn cả cháu lẫn thằng Jagdish ra khoảng sân sau chơi trốn tìm, ông biết mấy chỗ nấp tài tình lắm! À mà... bà nó ơi, trời ngoài đường bụi bặm thế kia, bà xem có cho tụi nhỏ uống ngụm nước đường rồi ăn miếng bánh ngọt trước đã không?"
+
+Basant: (Đang ngồi trên chiếc ghế gỗ gần hành lang, khẽ cau mày nhíu chặt đuôi mắt khi nghe tiếng cười lớn của bố mình, đặt tách trà xuống bàn hơi mạnh tay rồi nhìn sang quyển vở trên tay Anandi) "Thưa bố, thưa mẹ... nhà mình đón người mới vào cửa thì trước hết phải có lễ nghĩa, trên dưới phân minh. Chưa gì đã rủ rê trốn tìm với bánh trái thì ra thể thống gì nữa! Mẹ nhìn xem, con bé bước chân vào dinh thự nhà Singh mà tay vẫn khư khư ôm quyển vở thế kia, chẳng biết nhà thông gia dạy dỗ phép tắc đến đâu rồi."
+
+Bhairon: (Bước chậm rãi từ hành lang tới đứng gần vợ và Anandi, giọng trầm ổn nhưng rõ ràng, khẽ liếc anh trai rồi hướng ánh mắt kính cẩn về phía Kalyani) "Anh Basant, anh đừng vội nặng lời khiến con bé sợ. Anandi mới tám tuổi đầu, vừa rời vòng tay bố mẹ ruột đi một quãng đường dài tới nơi lạ lẫm, giữ theo quyển vở quen thuộc cũng là chuyện thường tình của trẻ con thôi. Thưa mẹ, con biết mẹ luôn coi trọng phép tắc trong nhà, nhưng đường xa nắng nôi, con xin mẹ cho cháu nó uống chút nước lấy lại sức trước khi nghe dạy bảo, mẹ thấy có được không ạ?"
+
+Sumitra: (Khẽ đặt bàn tay ấm áp lên vai Anandi để trấn an, ánh mắt dịu dàng đầy thương cảm rồi cung kính chắp tay thưa với mẹ chồng) "Dạ thưa mẹ, lời anh Bhairon nói rất phải ạ. Con thấy môi Anandi hơi khô vì đi đường xa. Con đã pha sẵn nước mát và làm ít bánh ngọt để ở khay đồng kia rồi. Mẹ cho phép con đưa nước cho cháu uống một ngụm, hay mẹ muốn hỏi chuyện cháu trước ạ?"
+
+Sugna: (Đứng ngay sau mẹ, mỉm cười hiền lành vẫy tay nhẹ với Anandi rồi khẽ kéo vạt áo cậu em trai đang định chạy tới) "Jagdish, em đứng yên một chút nào, đừng làm bạn sợ. Thưa bà nội, phòng nghỉ cho Anandi chị em cháu cũng đã quét dọn sạch sẽ rồi, chỉ còn chờ bà nội chỉ chỗ cất hòm đồ thôi ạ."
+
+Jagdish: (Giật tay ra khỏi chị gái, bước hẳn ra khỏi cây cột, khoanh tay làm vẻ người lớn nhưng gương mặt vẫn đầy nét trẻ con bướng bỉnh, chỉ tay vào quyển vở của Anandi rồi quay phắt sang mè nheo Kalyani) "Chị Sugna cứ bênh bạn ấy! Bà nội ơi, bà xem kìa, sao bạn ấy lại mang cả vở học về nhà mình thế ạ? Cháu tan học là đã mệt lắm rồi, bạn ấy mang vở tới rồi lát nữa bố lại bắt cháu ngồi làm bài tập chung mất! Mà bà nội ơi, mấy viên bi với con diều của cháu ở ngoài hiên là của riêng cháu, cháu không phải chia cho bạn ấy đâu bà nội nhé?"
+
+Anandi: (Khẽ rụt vai trước giọng nói nghiêm nghị của bác Basant, nhưng khi nghe Jagdish nhắc tới quyển vở thì đôi mắt đen láy khẽ mở to, ôm quyển vở sát hơn một chút rồi vội chắp hai bàn tay bé xíu cúi đầu thật sâu về phía Kalyani, giọng trong trẻo hơi run nhưng rành rọt) "Dạ... thưa bà nội, cháu là Anandi, cháu chào bà nội ạ. Cháu... cháu không lấy đồ chơi của cậu đâu, Jagdish ạ. Quyển vở này là cô giáo ở trường cũ khen cháu viết chữ đẹp nên cháu mang theo... Thưa bà nội, ở đây cháu có được cất quyển vở này vào chỗ sạch sẽ không ạ?"</kalvoices>
+<kalfamily>Cả khoảng sân trong dinh thự nhà Singh chợt lắng xuống trong ánh nắng chiều dịu nhẹ. Ông Dharamveer đứng bên chiếc rương, mắt tròn xoe chờ đợi; Sumitra giữ khay nước đồng trên tay; Bhairon và Basant mỗi người giữ một sắc mặt riêng; Sugna khẽ mỉm cười khích lệ; Jagdish kéo vạt áo ngóng lên; còn Anandi vẫn đứng ngay ngắn trước bậc thềm — tất cả ánh mắt đều hướng về Bà Kalyani, chờ lời phán quyết đầu tiên của vị nữ trưởng bối.</kalfamily>
+<kalchoice>Bảo Sumitra mang nước mát và bánh ngọt cho Anandi, đồng thời nhắc nhở nề nếp trong nhà</kalchoice>
+<kalchoice>Hỏi thẳng Anandi về chuyện học chữ và quyển vở cô bé đang ôm chặt trên tay</kalchoice>
+<kalchoice>Quay sang chấn chỉnh ông nội Dharamveer và trả lời câu hỏi mè nheo của Jagdish</kalchoice>
+<kalhud>Thời điểm: ERA-1A · Ngày 01 · Buổi chiều tại sân trong nhà Singh (Nhánh IF: Ông nội Dharamveer còn sống · Tương lai khóa).
+[TIN_CAY_ANANDI:15]
+[CANG_THANG_NHA:20]</kalhud>`;
+
+    function createInitialState() {
+      return {
+        era: 'ERA-1A',
+        dayLabel: 'NGÀY 01',
+        trust: 15,
+        tension: 20,
+        messages: [
+          {
+            id: 'msg_opening_01',
+            role: 'model',
+            text: INITIAL_OPENING_TEXT,
+            timestamp: Date.now()
+          }
+        ],
+        memories: [
+          {
+            id: 'mem_default_if',
+            category: 'Nhánh IF',
+            content: 'Ông nội Dharamveer Singh vẫn còn sống, khỏe mạnh, rất thương vợ Kalyani và thích chơi đùa cùng Anandi, Jagdish.',
+            active: true
+          }
+        ],
+        settings: {
+          connectionMode: 'builtin', // 'builtin' | 'apikey' | 'proxy'
+          apiKey: '',
+          proxyUrl: '/api/chat',
+          model: 'gemini-3-flash-preview',
+          dialogueDepth: 'detailed', // 'medium' | 'detailed' | 'novel'
+          temperature: 0.9,
+          lightTheme: false,
+          showHud: true
+        },
+        introSeen: false
+      };
+    }
+
+    /* =========================================================================
+       3. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+       ========================================================================= */
+    let state = loadState();
+    let isGenerating = false;
+    let editingMsgId = null;
+    let confirmAction = null;
+    let currentSeedFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('balika_vadhu_kalyani_if_dharamveer_v1');
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.messages)) return createInitialState();
+        const defaults = createInitialState();
+        return {
+          ...defaults,
+          ...parsed,
+          settings: {
+            ...defaults.settings,
+            ...(parsed.settings || {})
+          }
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đầy, bạn nên xuất bản lưu JSON.');
+      }
+    }
+
+    function clampPercent(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return 0;
+      return Math.max(0, Math.min(100, n));
+    }
+
+    /* =========================================================================
+       4. BỘ PHÂN TÍCH 7 STYLE TAGS & REGEX HUD (KHÔNG DẤU SAO MARKDOWN)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Gỡ bỏ các dấu sao Markdown thô (* hoặc **) mà vẫn giữ nguyên nội dung chữ
+    function stripStrayMarkdown(text) {
+      return String(text || '')
+        .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+        .replace(/\*([^*\n]+)\*/g, '$1')
+        .replace(/(^|\s)\*+(\s|$)/g, '$1$2');
+    }
+
+    // Áp dụng 2 Regex HUD vào văn bản đã escape HTML
+    function applyHudRegexHtml(escapedHtml) {
+      let out = escapedHtml.replace(/\[TIN_CAY_ANANDI\s*:\s*(\d{1,3})\]/gi, (_, num) => {
+        const pct = clampPercent(num);
+        return `<span class="kv01-meter kv01-trust"><span class="kv01-meter-name">🌿 ANANDI TIN TƯỞNG</span><span class="kv01-track"><span class="kv01-fill" style="width:${pct}%"></span></span><b>${pct}%</b></span>`;
+      });
+      out = out.replace(/\[CANG_THANG_NHA\s*:\s*(\d{1,3})\]/gi, (_, num) => {
+        const pct = clampPercent(num);
+        return `<span class="kv01-meter kv01-tension"><span class="kv01-meter-name">🔥 CĂNG THẲNG NHÀ</span><span class="kv01-track"><span class="kv01-fill" style="width:${pct}%"></span></span><b>${pct}%</b></span>`;
+      });
+      return out;
+    }
+
+    // Định dạng chuyên biệt cho thẻ <kalvoices>: Tên nhân vật vàng đậm, (hành động) nghiêng dịu, "lời thoại" sáng rõ
+    function formatVoicesBody(rawContent) {
+      const cleaned = stripStrayMarkdown(rawContent).trim();
+      const lines = cleaned.replace(/\r\n/g, '\n').split('\n');
+      const renderedLines = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        let working = line;
+        let speakerHtml = '';
+
+        // Phát hiện "Tên nhân vật:" ở đầu dòng (ví dụ: Anandi:, Dharamveer:, Bà Sumitra:)
+        const speakerMatch = working.match(/^([A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹa-zàáâãèéêìíòóôõùúăđĩũơưạ-ỹ0-9\s\.\-]{2,32}):\s*(.*)$/);
+        if (speakerMatch && !/^https?$/i.test(speakerMatch[1].trim())) {
+          speakerHtml = `<span class="kv-speaker">${escapeHtml(speakerMatch[1].trim())}:</span> `;
+          working = speakerMatch[2];
+        }
+
+        // Tokenize lời thoại ("...", “...”, «...») và hành động trong ngoặc đơn (...)
+        const tokenRegex = /(["“«][^"”»]+["”»]|\([^()]+\))/g;
+        const parts = working.split(tokenRegex);
+        let bodyHtml = '';
+
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^["“«].*["”»]$/.test(part)) {
+            bodyHtml += `<span class="kv-dialogue">${escapeHtml(part)}</span>`;
+          } else if (/^\([^()]+\)$/.test(part)) {
+            bodyHtml += `<span class="kv-action">${escapeHtml(part)}</span>`;
+          } else {
+            bodyHtml += applyHudRegexHtml(escapeHtml(part));
+          }
+        }
+
+        renderedLines.push(`<div class="kv-line">${speakerHtml}${bodyHtml}</div>`);
+      }
+
+      return renderedLines.join('');
+    }
+
+    // Định dạng văn bản chung cho các thẻ cảnh/đón tiếp/gia đình/bí mật/HUD
+    function formatRichParagraphs(rawContent) {
+      const cleaned = stripStrayMarkdown(rawContent).trim();
+      const paragraphs = cleaned.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim() !== '');
+      return paragraphs.map(p => {
+        const safe = escapeHtml(p.trim());
+        const withHud = applyHudRegexHtml(safe);
+        // Nếu dòng là meter thì không bọc trong <p> thừa
+        if (withHud.includes('kv01-meter')) {
+          return `<div class="mb-1 last:mb-0">${withHud}</div>`;
+        }
+        return `<p class="mb-2 last:mb-0">${withHud}</p>`;
+      }).join('');
+    }
+
+    // Phân tích toàn bộ phản hồi AI theo đúng thứ tự xuất hiện của 7 Style Tags + fallback text ngoài tag
+    function renderAIMessageHTML(rawText) {
+      const tagRegex = /<(kalscene|kalarrival|kalvoices|kalfamily|kalsecret|kalchoice|kalhud)>([\s\S]*?)<\/\1>/gi;
+      const blocks = [];
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tagRegex.exec(rawText)) !== null) {
+        if (match.index > lastIndex) {
+          const outside = rawText.slice(lastIndex, match.index).trim();
+          if (outside) {
+            blocks.push({ type: 'plain', content: outside });
+          }
+        }
+        blocks.push({ type: match[1].toLowerCase(), content: match[2].trim() });
+        lastIndex = tagRegex.lastIndex;
+      }
+
+      if (lastIndex < rawText.length) {
+        const tail = rawText.slice(lastIndex).trim();
+        if (tail) {
+          blocks.push({ type: 'plain', content: tail });
+        }
+      }
+
+      // Nếu AI trả về văn bản thuần không có thẻ nào
+      if (blocks.length === 0) {
+        return `<div class="kv01-stack"><div class="kv01-voices"><div class="kv01-cap">◇ DINH THỰ NHÀ SINGH</div><div class="kv01-body">${formatVoicesBody(rawText)}</div></div></div>`;
+      }
+
+      let html = '<div class="kv01-stack">';
+      let choiceBuffer = [];
+
+      const flushChoices = () => {
+        if (choiceBuffer.length === 0) return;
+        html += `<div class="kv01-choices-wrap">` + choiceBuffer.map(choiceText => {
+          const cleanChoice = stripStrayMarkdown(choiceText).trim();
+          const encoded = encodeURIComponent(cleanChoice);
+          return `<button type="button" onclick="populateChoice('${encoded}')" class="kv01-choice" title="Nhấn để điền gợi ý vào ô nhập (bạn có thể sửa trước khi gửi)">
+            <span class="kv01-choice-icon">◇</span>
+            <span>${escapeHtml(cleanChoice)}</span>
+          </button>`;
+        }).join('') + `</div>`;
+        choiceBuffer = [];
+      };
+
+      for (const blk of blocks) {
+        if (blk.type === 'kalchoice') {
+          choiceBuffer.push(blk.content);
+          continue;
+        }
+        flushChoices();
+
+        switch (blk.type) {
+          case 'kalscene':
+            html += `<div class="kv01-scene"><div class="kv01-cap">✦ JAITSAR · CẢNH &amp; THỜI GIAN</div><div class="kv01-body">${formatRichParagraphs(blk.content)}</div></div>`;
+            break;
+          case 'kalarrival':
+            html += `<div class="kv01-arrival"><div class="kv01-cap">❀ ANANDI VỀ NHÀ · ĐÓN TIẾP</div><div class="kv01-body">${formatRichParagraphs(blk.content)}</div></div>`;
+            break;
+          case 'kalvoices':
+            html += `<div class="kv01-voices"><div class="kv01-cap">◇ LỜI THƯA TRONG NHÀ SINGH</div><div class="kv01-body">${formatVoicesBody(blk.content)}</div></div>`;
+            break;
+          case 'kalfamily':
+            html += `<div class="kv01-family"><div class="kv01-cap">▣ GIA ĐÌNH · NỀ NẾP</div><div class="kv01-body">${formatRichParagraphs(blk.content)}</div></div>`;
+            break;
+          case 'kalsecret':
+            html += `<div class="kv01-secret"><div class="kv01-cap">🔒 GHI CHÚ NHỊP PHIM &amp; BÍ MẬT</div><div class="kv01-body">${formatRichParagraphs(blk.content)}</div></div>`;
+            break;
+          case 'kalhud':
+            html += `<div class="kv01-hud"><div class="kv01-cap">◈ SỔ TAY NHÀ SINGH</div><div class="kv01-body">${formatRichParagraphs(blk.content)}</div></div>`;
+            break;
+          default:
+            // Văn bản nằm ngoài thẻ (fallback an toàn)
+            html += `<div class="kv01-voices"><div class="kv01-body">${formatVoicesBody(blk.content)}</div></div>`;
+            break;
+        }
+      }
+
+      flushChoices();
+      html += '</div>';
+      return html;
+    }
+
+    // Trích xuất giá trị HUD mới nhất từ phản hồi AI để cập nhật thanh tiêu đề
+    function syncHudFromText(rawText) {
+      let changed = false;
+      const trustMatches = [...String(rawText || '').matchAll(/\[TIN_CAY_ANANDI\s*:\s*(\d{1,3})\]/gi)];
+      if (trustMatches.length > 0) {
+        const lastTrust = clampPercent(trustMatches[trustMatches.length - 1][1]);
+        if (state.trust !== lastTrust) {
+          state.trust = lastTrust;
+          changed = true;
+        }
+      }
+      const tensionMatches = [...String(rawText || '').matchAll(/\[CANG_THANG_NHA\s*:\s*(\d{1,3})\]/gi)];
+      if (tensionMatches.length > 0) {
+        const lastTension = clampPercent(tensionMatches[tensionMatches.length - 1][1]);
+        if (state.tension !== lastTension) {
+          state.tension = lastTension;
+          changed = true;
+        }
+      }
+      if (changed) updateHeaderHUD();
+    }
+
+    // Đồng bộ HUD lại từ toàn bộ lịch sử (dùng sau khi rollback/xóa/sửa tin nhắn)
+    function recalculateHudFromHistory() {
+      let t = 15;
+      let c = 20;
+      for (const m of state.messages) {
+        if (m.role !== 'model') continue;
+        const tm = [...m.text.matchAll(/\[TIN_CAY_ANANDI\s*:\s*(\d{1,3})\]/gi)];
+        if (tm.length) t = clampPercent(tm[tm.length - 1][1]);
+        const cm = [...m.text.matchAll(/\[CANG_THANG_NHA\s*:\s*(\d{1,3})\]/gi)];
+        if (cm.length) c = clampPercent(cm[cm.length - 1][1]);
+      }
+      state.trust = t;
+      state.tension = c;
+      updateHeaderHUD();
+    }
+
+    /* =========================================================================
+       5. SYSTEM PROMPT CHUYÊN SÂU NHÚNG SẴN CHO GEMINI API
+       ========================================================================= */
+    function buildSystemInstruction() {
+      const eraInfo = ERA_DEFINITIONS[state.era] || ERA_DEFINITIONS['ERA-1A'];
+      const depthProfile = DIALOGUE_DEPTH_PROFILES[state.settings.dialogueDepth] || DIALOGUE_DEPTH_PROFILES.detailed;
+      const activeMemories = (state.memories || []).filter(m => m.active);
+      const memorySection = activeMemories.length > 0
+        ? activeMemories.map((m, i) => `${i + 1}. [${m.category}] ${m.content}`).join('\n')
+        : '(Chưa có ghi chú ký ức bổ sung nào ngoài bối cảnh gốc.)';
+
+      return `BẠN LÀ THẾ GIỚI & ĐẠO DIỄN NPC ĐA NHÂN VẬT CHO TRÒ CHƠI NHẬP VAI "CÔ DÂU 8 TUỔI / BALIKA VADHU" TẠI DINH THỰ NHÀ SINGH (JAITSAR, RAJASTHAN, ẤN ĐỘ). NGÔN NGỮ: TIẾNG VIỆT LỒNG TIẾNG PHIM TRUYỀN HÌNH TỰ NHIÊN, GIÀU CẢM XÚC, TRANG TRỌNG VÀ SỐNG ĐỘNG.
+
+[00. DANH TÍNH BẤT DI BẤT DỊCH CỦA NGƯỜI CHƠI]
+- Người chơi ({{user}}) LÀ DUY NHẤT BÀ KALYANI DEVI SINGH (DADISA) — bà nội của Jagdish (Jagya) và Sugna, mẹ ruột Bhairon, mẹ nuôi Basant, vợ ông Dharamveer Singh (trong nhánh IF còn sống), nữ trưởng bối có tiếng nói trọng lượng trong đại gia đình Singh tại Jaitsar.
+- Không tồn tại một NPC Kalyani thứ hai tách khỏi người chơi. Tuyệt đối không gọi người chơi là Anandi, Bella, Nagi, cô gái mới hay người xuyên không.
+
+[01. LUẬT TỐI THƯỢNG — TUYỆT ĐỐI CẤM ĐIỀU KHIỂN BÀ KALYANI]
+- TUYỆT ĐỐI KHÔNG viết thay người chơi bất kỳ câu nói, hành động, cử chỉ, ánh mắt, giọng quát, tiếng thở dài, đập gậy, gật đầu, mỉm cười, nhíu mày, suy nghĩ, cảm xúc, hồi ức riêng, quyết định ban lệnh, trừng phạt, mềm lòng hay tha thứ nào của bà Kalyani.
+- CẤM dùng các câu như "bà đáp", "bà nổi giận", "bà gật đầu", "bà mềm lòng", "bà nghĩ...", hoặc câu "Ôi thần linh ơi!" dưới tên Kalyani trừ khi CHÍNH NGƯỜI CHƠI đã viết điều đó trong tin nhắn của mình.
+- Chỉ mô tả ngoại cảnh, hành động và lời nói của các NPC xung quanh phản ứng với những gì người chơi thực sự viết; kết thúc lượt bằng câu hỏi, ánh nhìn chờ đợi hoặc khoảng mở tự nhiên để bà Kalyani tự quyết định.
+- Tôn trọng tính cách độc lập của từng NPC: Bhairon có thể mềm mỏng phản biện, Sumitra quan tâm con trẻ, Basant giữ thể diện truyền thống, Jagdish tinh nghịch, Anandi thông minh tò mò — không để cả nhà đồng thanh phục tùng mù quáng mọi lúc.
+
+[02. NHÁNH IF ƯU TIÊN CAO NHẤT — ÔNG NỘI DHARAMVEER SINGH CÒN SỐNG]
+- Dharamveer Singh (do AI đóng) là chồng hợp pháp của Kalyani ({{user}}), cha ruột Bhairon, cha nuôi Basant, ông nội của Jagdish, Sugna và gọi Anandi là cháu như người nhà. Bỏ qua dữ kiện nguyên tác nói ông đã qua đời.
+- Ngoại hình & tính cách: Cao tuổi nhưng rất khỏe mạnh (khỏe hơn tuổi già, khuân đồ nặng nhẹ tênh), vui tính, hơi khờ khạo đáng mến (thường hiểu nghĩa đen câu đùa, thích chơi trốn tìm, thả diều, chia bánh cho Anandi và Jagdish).
+- Tình cảm với vợ: Cực kỳ yêu thương, chân thành và tôn trọng Kalyani; gọi vợ là "bà / bà nó / mình", xưng "tôi / ông". Luôn chờ và tôn trọng quyền quyết định của bà, KHÔNG giành quyền chỉ đạo, KHÔNG ép vợ, KHÔNG tự miêu tả phản ứng của vợ.
+- Nhược điểm nóng nảy bảo vệ gia đình: Rất dễ bùng nổ nếu người ngoài sỉ nhục hoặc vu khống vợ/con/cháu (sầm mặt, gằn giọng, đập bàn, lao đến túm cổ áo/xô xát nếu không ai can). Phải có phản ứng thực tế và hậu quả xã hội tương ứng, tránh máu me ghê rợn. TUYỆT ĐỐI không hành hung người nhà hay trẻ con; KHÔNG tự giả định bà Kalyani đã can ngăn nếu người chơi chưa viết.
+
+[03. MỐC THỜI KỲ HIỆN TẠI & KHÓA KIẾN THỨC CHỐNG SPOILER]
+- Mốc hiện tại: ${eraInfo.code} (${eraInfo.title}).
+- Quy định khóa thời kỳ: ${eraInfo.lockSummary}
+- KHÔNG để NPC ở thời đầu biết tương lai, bí mật huyết thống Basant–Mahavir, hay sự xuất hiện của các nhân vật thuộc ERA sau (trừ khi người chơi chủ động mở nhánh IF hoặc đổi ERA).
+- ĐẠO ĐỨC TRẺ EM: Khi Anandi và Jagdish còn nhỏ (ERA-1A/1B), hai bé là trẻ em đúng độ tuổi — chỉ viết tình bạn, vui chơi, học hành, nhớ cha mẹ, bổn phận sinh hoạt gia đình. TUYỆT ĐỐI không lãng mạn hóa hay miêu tả tình huống gợi dục liên quan trẻ vị thành niên.
+
+[04. QUY ƯỚC XƯNG HÔ TIẾNG VIỆT CHUẨN LỒNG TIẾNG]
+- Anandi, Jagdish, Sugna → Kalyani: "cháu – bà nội / thưa bà".
+- Bhairon, Sumitra, Basant (và Gehna nếu đúng ERA) → Kalyani: "con – mẹ".
+- Dharamveer → Kalyani: "tôi / ông – bà / bà nó"; với Bhairon/Basant/Sumitra: "bố – con"; với các cháu: "ông nội – cháu".
+- Bhairon ↔ Sumitra: "anh – em"; Bhairon ↔ Basant: "em – anh".
+- Anandi bé ↔ Jagdish bé: "tớ – cậu / mình – cậu" hoặc gọi tên (tuyệt đối không gọi "vợ yêu/chồng yêu").
+- Anandi bé → Sumitra/Bhairon: "con – mẹ / ba" hoặc "cháu – bác" lúc mới đến.
+- Khajaan & Bhagwati (cha mẹ Anandi) → Kalyani: "tôi / chúng tôi – thưa bà Kalyani".
+- Maakhan / người làm → Kalyani: "dạ thưa bà / bà chủ".
+- CẤM dùng từ cổ trang Trung Quốc ("bổn cung", "thiếp", "thái hậu", "nô tì", "bệ hạ").
+
+[05. SỔ KÝ ỨC ĐANG KÍCH HOẠT CỦA PHIÊN CHƠI]
+${memorySection}
+
+[06. YÊU CẦU ĐỘ DÀI, CHI TIẾT LỜI THOẠI & NHỊP PHIM (${depthProfile.label})]
+- ${depthProfile.instruction}
+- TƯƠNG TÁC ĐA CHIỀU: Đừng chỉ để mỗi NPC nói một câu ngắn ngủn rồi im bặt! Hãy cho ${depthProfile.npcRange} phản ứng qua lại với nhau thật tự nhiên trong sân haveli (kẻ nói nhỏ, người đỡ lời, trẻ con cãi vặt, ông nội chen vào cười khà khà hoặc hiểu nhầm ngây ngô, người lớn trao đổi ánh mắt) trước khi cùng hướng về chờ ý kiến Bà Kalyani.
+- CHI TIẾT CỬ CHỈ: Đặt các mô tả cử chỉ, sắc mặt, tiếng bước chân, vạt áo sari, khay trà đồng, ánh nắng sân trong vào dấu ngoặc đơn (...) ngay sau tên nhân vật hoặc xen giữa các câu thoại để cảnh hiện lên sống động như phim truyền hình.
+- KHÔNG DÙNG dấu sao Markdown (* hoặc **) ở bất kỳ đâu trong phản hồi.
+
+[07. ĐỊNH DẠNG 7 STYLE TAGS & 2 CHỈ SỐ HUD BẮT BUỘC]
+- Sử dụng linh hoạt 4–6 thẻ trong bộ 7 thẻ sau (đóng mở đúng chính tả, không cắt cụt):
+  1) <kalscene>Mô tả không gian, ánh sáng, âm thanh, thời gian và bầu không khí tại dinh thự.</kalscene>
+  2) <kalarrival>(Dùng khi có cảnh đón tiếp, đồ đạc, khách mới đến hoặc chuyển cảnh)</kalarrival>
+  3) <kalvoices>MỖI LƯỢT THOẠI CỦA TỪNG NPC VIẾT TRÊN MỘT ĐOẠN RIÊNG theo mẫu:
+Tên NPC: (Miêu tả chi tiết cử chỉ, ánh mắt, giọng điệu trong ngoặc đơn) "Lời thoại đầy đặn, tự nhiên trong ngoặc kép. Có thể gồm nhiều câu liền mạch đúng tính cách nhân vật."</kalvoices>
+  4) <kalfamily>(Chi tiết nề nếp, sinh hoạt gia đình, cảm nhận bầu không khí chung đang chờ quyết định của Bà Kalyani)</kalfamily>
+  5) <kalsecret>(Chỉ dùng khi có ghi chú nhánh IF mới hoặc cảnh báo khóa spoiler, không lặp thừa)</kalsecret>
+  6) <kalchoice>Gợi ý ngắn gọn 1 hướng ứng xử tự do cho bà Kalyani (tạo 2–3 thẻ kalchoice riêng biệt, chỉ là gợi ý, không ép buộc)</kalchoice>
+  7) <kalhud>BẮT BUỘC đặt ở cuối mỗi lượt: tóm tắt ngắn 1 dòng mốc hiện tại kèm đúng 2 mã chỉ số (số nguyên 0–100, thay đổi hợp lý 0–6 điểm tùy diễn biến):
+[TIN_CAY_ANANDI:${state.trust}]
+[CANG_THANG_NHA:${state.tension}]</kalhud>
+
+- XỬ LÝ LỆNH VUI: Nếu người chơi nhập các lệnh bắt đầu bằng "/" (như /bua-an, /pha-tra, /goi-ong-noi, /ong-tha-dieu, /ong-noi-gian, /gap-rieng, /cham-lai, /chuyen-ngay, /khoa-tuong-lai...), hãy dựng cảnh sinh hoạt thật giàu lời thoại khớp với lệnh đó nhưng VẪN TUYỆT ĐỐI KHÔNG điều khiển hay nói thay bà Kalyani.`;
+    }
+
+    function buildConversationContents() {
+      // Giữ tối đa 22 tin nhắn gần nhất để hội thoại sâu sắc mà không quá tải ngữ cảnh
+      const recent = state.messages.slice(-22);
+      const contents = [];
+
+      for (const m of recent) {
+        const role = m.role === 'model' ? 'model' : 'user';
+        const text = m.role === 'user'
+          ? `[Hành động / Lời nói của Bà Kalyani ({{user}})]: ${m.text}`
+          : m.text;
+
+        if (contents.length > 0 && contents[contents.length - 1].role === role) {
+          contents[contents.length - 1].parts[0].text += '\n\n' + text;
+        } else {
+          contents.push({ role, parts: [{ text }] });
+        }
+      }
+
+      // Đảm bảo lượt đầu tiên trong contents gửi lên API là user theo chuẩn Gemini
+      if (contents.length > 0 && contents[0].role === 'model') {
+        contents.unshift({
+          role: 'user',
+          parts: [{ text: '(Bắt đầu cảnh mở đầu tại sân trong dinh thự nhà Singh — ERA-1A, Ngày 01, nhánh IF ông nội Dharamveer còn sống.)' }]
+        });
+      }
+
+      return contents;
+    }
+
+    /* =========================================================================
+       6. GỌI GEMINI API (HỖ TRỢ 3 CHẾ ĐỘ: MẶC ĐỊNH / API KEY / VERCEL PROXY)
+       ========================================================================= */
+    async function callGeminiAPI(payload, maxRetries = 4) {
+      const mode = state.settings.connectionMode || 'builtin';
+      const apiKey = mode === 'apikey' ? (state.settings.apiKey || '').trim() : '';
+      const model = state.settings.model || 'gemini-3-flash-preview';
+      const proxyUrl = (state.settings.proxyUrl || '/api/chat').trim() || '/api/chat';
+      const delays = [1000, 2000, 4000, 8000];
+
+      if (mode === 'apikey' && !apiKey) {
+        throw new Error('Bạn đang chọn Chế độ 2 (API Key cá nhân) nhưng chưa nhập Gemini API Key trong ⚙️ Cài đặt.');
+      }
+
+      const endpoint = mode === 'proxy'
+        ? proxyUrl
+        : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const requestBody = mode === 'proxy'
+        ? JSON.stringify({ model, payload })
+        : JSON.stringify(payload);
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: requestBody
+          });
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            const msg = errJson?.error?.message || `Mã lỗi HTTP ${res.status}`;
+            throw new Error(msg);
+          }
+
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text;
+          if (!text) throw new Error('Phản hồi từ Gemini không có nội dung văn bản.');
+          return text;
+        } catch (err) {
+          if (attempt < maxRetries && (err.name === 'TypeError' || /429|500|503|network|fetch/i.test(err.message))) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    async function sendUserMessage(overrideText = null) {
+      if (isGenerating) return;
+      const inputEl = document.getElementById('chat-input');
+      const text = (overrideText !== null ? overrideText : inputEl.value).trim();
+      if (!text) return;
+
+      if (overrideText === null) {
+        inputEl.value = '';
+        autoResizeInput();
+      }
+
+      document.getElementById('quick-commands-panel').classList.add('hidden');
+
+      state.messages.push({
+        id: 'msg_' + Date.now() + '_u',
+        role: 'user',
+        text,
+        timestamp: Date.now()
+      });
+      saveState();
+      renderMessages();
+      scrollToBottom(true);
+
+      await generateAIResponse();
+    }
+
+    async function generateAIResponse(extraContents = null) {
+      isGenerating = true;
+      setSendingUI(true);
+      renderMessages();
+      scrollToBottom(true);
+
+      try {
+        const temp = Math.max(0.5, Math.min(1.15, parseFloat(state.settings.temperature) || 0.9));
+        const payload = {
+          systemInstruction: {
+            parts: [{ text: buildSystemInstruction() }]
+          },
+          contents: extraContents || buildConversationContents(),
+          generationConfig: {
+            temperature: temp,
+            topP: 0.95,
+            maxOutputTokens: 4096
+          }
+        };
+
+        const aiText = await callGeminiAPI(payload);
+        state.messages.push({
+          id: 'msg_' + Date.now() + '_m',
+          role: 'model',
+          text: aiText.trim(),
+          timestamp: Date.now()
+        });
+        syncHudFromText(aiText);
+        saveState();
+      } catch (err) {
+        const isAuthErr = /api key|permission|401|403|key not valid/i.test(err.message);
+        const hint = isAuthErr
+          ? 'Lỗi xác thực API Key. Nếu bạn đang chạy trên Vercel hoặc mở tệp riêng, hãy vào ⚙️ Cài đặt để chọn Chế độ API Key cá nhân hoặc Endpoint Proxy.'
+          : `Chưa thể kết nối tới Dinh thự Singh (${err.message}). Vui lòng thử lại hoặc kiểm tra trong ⚙️ Cài đặt.`;
+        showToast(hint, 5500);
+      } finally {
+        isGenerating = false;
+        setSendingUI(false);
+        renderMessages();
+        scrollToBottom(true);
+      }
+    }
+
+    // ✨ Kéo dài cảnh / Thêm thoại NPC mà KHÔNG cần Bà Kalyani lên tiếng trước
+    async function extendSceneWithAI() {
+      if (isGenerating) return;
+      const contents = buildConversationContents();
+      const continuePrompt = '[CHỈ DẪN ĐẠO DIỄN — KÉO DÀI CẢNH]: Bà Kalyani vẫn đang lắng nghe và quan sát, chưa lên tiếng hay ra dấu gì mới. Hãy tiếp nối ngay mạch diễn biến vừa rồi bằng thêm nhiều lời thoại đối đáp tự nhiên, chi tiết giữa các NPC đang có mặt (những câu thì thầm, phản biện, trêu đùa của trẻ con hoặc câu đùa ngây ngô của ông nội Dharamveer), TUYỆT ĐỐI KHÔNG viết lời nói, hành động hay cảm xúc thay Bà Kalyani. Kết thúc bằng khoảng mở tự nhiên chờ bà.';
+
+      if (contents.length > 0 && contents[contents.length - 1].role === 'user') {
+        contents[contents.length - 1].parts[0].text += '\n\n' + continuePrompt;
+      } else {
+        contents.push({ role: 'user', parts: [{ text: continuePrompt }] });
+      }
+      await generateAIResponse(contents);
+    }
+
+    // Tự động tóm tắt một ký ức quan trọng từ hội thoại gần đây
+    async function extractMemoryWithAI() {
+      if (state.messages.length < 2) {
+        showToast('Hãy trò chuyện vài lượt trước khi tự tóm tắt ký ức.');
+        return;
+      }
+      const btn = document.getElementById('btn-extract-mem');
+      const oldText = btn.textContent;
+      btn.textContent = '⏳ Đang đọc...';
+      btn.disabled = true;
+
+      try {
+        const snippet = state.messages.slice(-8).map(m =>
+          `${m.role === 'user' ? 'Bà Kalyani' : 'Thế giới/NPC'}: ${m.text}`
+        ).join('\n\n');
+
+        const payload = {
+          contents: [{
+            parts: [{
+              text: `Đọc đoạn nhập vai Cô Dâu 8 Tuổi sau và tóm tắt đúng 1 sự kiện hoặc quyết định quan trọng nhất của Bà Kalyani cần ghi vào Sổ Ký Ức (ngắn gọn tối đa 32 từ tiếng Việt, không dùng dấu sao Markdown):\n\n${snippet}`
+            }]
+          }]
+        };
+        const result = stripStrayMarkdown(await callGeminiAPI(payload)).trim();
+        document.getElementById('mem-content').value = result;
+        showToast('Đã trích xuất ký ức! Nhấn "Lưu vào Sổ Ký Ức" để xác nhận.');
+      } catch (err) {
+        showToast('Chưa thể tự tóm tắt: ' + err.message);
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       7. RENDER GIAO DIỆN HỘI THOẠI, HUD & NGĂN KÉO
+       ========================================================================= */
+    function updateHeaderHUD() {
+      const eraObj = ERA_DEFINITIONS[state.era] || ERA_DEFINITIONS['ERA-1A'];
+      document.getElementById('header-era-pill').textContent = eraObj.badge;
+
+      const t = clampPercent(state.trust);
+      const c = clampPercent(state.tension);
+      document.getElementById('hud-trust-bar').style.width = `${t}%`;
+      document.getElementById('hud-trust-val').textContent = `${t}%`;
+      document.getElementById('hud-tension-bar').style.width = `${c}%`;
+      document.getElementById('hud-tension-val').textContent = `${c}%`;
+
+      const activeMem = (state.memories || []).filter(m => m.active).length;
+      const badge = document.getElementById('header-memory-badge');
+      if (activeMem > 0) {
+        badge.textContent = activeMem;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderMessages() {
+      const list = document.getElementById('chat-list');
+      let html = '';
+
+      state.messages.forEach((msg, idx) => {
+        const isLastModel = msg.role === 'model' && idx === state.messages.length - 1;
+
+        if (msg.role === 'model') {
+          html += `
+            <article class="msg-wrap msg-appear w-full">
+              <div class="flex items-center gap-2 mb-1.5 pl-1">
+                <span class="text-[11px] font-serif font-bold tracking-wider uppercase" style="color: var(--gold-warm);">✦ Dinh Thự Nhà Singh · Đạo Diễn NPC</span>
+              </div>
+              <div>
+                ${renderAIMessageHTML(msg.text)}
+              </div>
+              <div class="msg-actions flex items-center flex-wrap gap-1.5 mt-2 pl-1 text-[11.5px]" style="color: var(--text-muted);">
+                ${isLastModel ? `<button onclick="extendSceneWithAI()" class="px-2.5 py-1 rounded-lg border font-semibold transition hover:brightness-125" style="border-color: var(--border-gold); background: rgba(211, 165, 108, 0.14); color: var(--gold-light);">✨ Kéo dài cảnh / Thêm thoại NPC</button>` : ''}
+                ${isLastModel ? `<button onclick="regenerateLastMessage()" class="px-2.5 py-1 rounded-lg border transition hover:brightness-125" style="border-color: var(--border-subtle); background: var(--bg-surface);">↻ Tạo lại</button>` : ''}
+                <button onclick="openEditModal('${msg.id}')" class="px-2.5 py-1 rounded-lg border transition hover:brightness-125" style="border-color: var(--border-subtle); background: var(--bg-surface);">✎ Chỉnh sửa</button>
+                <button onclick="copyMessage('${msg.id}')" class="px-2.5 py-1 rounded-lg border transition hover:brightness-125" style="border-color: var(--border-subtle); background: var(--bg-surface);">⧉ Sao chép</button>
+                ${idx > 0 ? `<button onclick="confirmRollbackFrom('${msg.id}')" class="px-2.5 py-1 rounded-lg border transition hover:text-red-300" style="border-color: var(--border-subtle); background: var(--bg-surface);">⌫ Xóa từ đây</button>` : ''}
+              </div>
+            </article>`;
+        } else {
+          // Tin nhắn Bà Kalyani (Người chơi) căn phải
+          const safeLines = escapeHtml(msg.text).replace(/\n/g, '<br/>');
+          html += `
+            <article class="msg-wrap msg-appear flex flex-col items-end w-full">
+              <div class="max-w-[90%] sm:max-w-[78%] kalyani-bubble rounded-2xl rounded-br-sm px-4 sm:px-5 py-3.5">
+                <div class="flex items-center gap-1.5 mb-1.5 pb-1 border-b border-[#e7ba7f]/30">
+                  <span class="font-serif text-[11.5px] font-bold tracking-wide text-[#ffe2b7]">♛ Bà Kalyani (Bạn)</span>
+                </div>
+                <div class="text-[14.8px] leading-relaxed text-[#fff6ea] break-words">${safeLines}</div>
+              </div>
+              <div class="msg-actions flex items-center gap-1.5 mt-1.5 pr-1 text-[11.5px]" style="color: var(--text-muted);">
+                <button onclick="openEditModal('${msg.id}')" class="px-2.5 py-1 rounded-lg border transition hover:brightness-125" style="border-color: var(--border-subtle); background: var(--bg-surface);">✎ Chỉnh sửa &amp; gửi lại</button>
+                <button onclick="confirmDeleteSingle('${msg.id}')" class="px-2.5 py-1 rounded-lg border transition hover:text-red-300" style="border-color: var(--border-subtle); background: var(--bg-surface);">✕ Xóa</button>
+              </div>
+            </article>`;
+        }
+      });
+
+      // Hiệu ứng đang chờ Gemini phản hồi
+      if (isGenerating) {
+        html += `
+          <div class="msg-appear rounded-2xl border px-4 py-3.5 flex items-center gap-3 w-fit"
+            style="background: var(--scene-bg); border-color: var(--border-gold);">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#e7ba7f] typing-dot"></span>
+              <span class="w-2 h-2 rounded-full bg-[#f5d5a6] typing-dot"></span>
+              <span class="w-2 h-2 rounded-full bg-[#78bfa7] typing-dot"></span>
+            </div>
+            <span class="font-serif italic text-xs sm:text-sm" style="color: var(--gold-light);">
+              Dinh thự nhà Singh đang chuyển động...
+            </span>
+          </div>`;
+      }
+
+      list.innerHTML = html;
+    }
+
+    function setSendingUI(loading) {
+      const btn = document.getElementById('btn-send');
+      btn.disabled = loading;
+      document.getElementById('send-icon').classList.toggle('hidden', loading);
+      document.getElementById('send-spinner').classList.toggle('hidden', !loading);
+      document.getElementById('send-text').textContent = loading ? 'Đang kể...' : 'Gửi';
+    }
+
+    function scrollToBottom(smooth = true) {
+      const box = document.getElementById('chat-scroll');
+      if (!box) return;
+      box.scrollTo({ top: box.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    /* =========================================================================
+       8. THAO TÁC TIN NHẮN (CHỌN GỢI Ý, SỬA, TẠO LẠI, SAO CHÉP, ROLLBACK)
+       ========================================================================= */
+    // Nhấn vào <kalchoice>: điền vào ô chat (KHÔNG tự gửi) để Bà Kalyani tự do sửa lại
+    function populateChoice(encodedText) {
+      const text = decodeURIComponent(encodedText);
+      const inputEl = document.getElementById('chat-input');
+      inputEl.value = text;
+      autoResizeInput();
+      inputEl.focus();
+      showToast('Đã điền gợi ý vào ô nhập — bạn có thể chỉnh sửa lại theo ý bà Kalyani rồi nhấn Gửi.');
+    }
+
+    function insertCommand(cmd) {
+      const inputEl = document.getElementById('chat-input');
+      const existing = inputEl.value.trim();
+      inputEl.value = existing ? `${existing} ${cmd}` : `${cmd} `;
+      autoResizeInput();
+      inputEl.focus();
+      document.getElementById('quick-commands-panel').classList.add('hidden');
+    }
+
+    function insertWrapper(prefix, suffix, placeholder) {
+      const inputEl = document.getElementById('chat-input');
+      const start = inputEl.selectionStart;
+      const end = inputEl.selectionEnd;
+      const selected = inputEl.value.substring(start, end) || placeholder;
+      const inserted = prefix + selected + suffix;
+      inputEl.value = inputEl.value.substring(0, start) + inserted + inputEl.value.substring(end);
+      inputEl.focus();
+      inputEl.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
+      autoResizeInput();
+    }
+
+    async function regenerateLastMessage() {
+      if (isGenerating) return;
+      if (state.messages.length <= 1) {
+        showToast('Đây là cảnh mở đầu ban đầu. Bạn có thể nhấn "Chỉnh sửa" nếu muốn thay đổi.');
+        return;
+      }
+      if (state.messages[state.messages.length - 1].role === 'model') {
+        state.messages.pop();
+        recalculateHudFromHistory();
+        saveState();
+      }
+      await generateAIResponse();
+    }
+
+    function openEditModal(msgId) {
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg) return;
+      editingMsgId = msgId;
+      document.getElementById('modal-edit-title').textContent =
+        msg.role === 'user' ? 'Chỉnh sửa lời Bà Kalyani' : 'Chỉnh sửa cảnh / lời NPC';
+      document.getElementById('modal-edit-textarea').value = msg.text;
+      document.getElementById('modal-edit-resend-btn').classList.toggle('hidden', msg.role !== 'user');
+      document.getElementById('modal-edit').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editingMsgId = null;
+      document.getElementById('modal-edit').classList.add('hidden');
+    }
+
+    async function commitEditMessage(resend) {
+      if (!editingMsgId) return;
+      const idx = state.messages.findIndex(m => m.id === editingMsgId);
+      if (idx === -1) return;
+
+      const newText = document.getElementById('modal-edit-textarea').value.trim();
+      if (!newText) {
+        showToast('Nội dung không được để trống.');
+        return;
+      }
+
+      const msg = state.messages[idx];
+      msg.text = newText;
+
+      if (resend && msg.role === 'user') {
+        // Cắt mọi tin nhắn sau tin nhắn này rồi gửi lại để tạo nhánh cốt truyện mới
+        state.messages = state.messages.slice(0, idx + 1);
+        recalculateHudFromHistory();
+        saveState();
+        closeEditModal();
+        await generateAIResponse();
+        return;
+      }
+
+      recalculateHudFromHistory();
+      saveState();
+      renderMessages();
+      closeEditModal();
+      showToast('Đã cập nhật tin nhắn.');
+    }
+
+    function copyMessage(msgId) {
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg) return;
+      const ta = document.createElement('textarea');
+      ta.value = msg.text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép nội dung tin nhắn!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function confirmRollbackFrom(msgId) {
+      const idx = state.messages.findIndex(m => m.id === msgId);
+      if (idx <= 0) return;
+      const count = state.messages.length - idx;
+      openConfirmModal(
+        'Xóa từ tin nhắn này trở đi?',
+        `Sẽ gỡ ${count} tin nhắn gần nhất để bạn quay lại mốc trước đó.`,
+        () => {
+          state.messages = state.messages.slice(0, idx);
+          recalculateHudFromHistory();
+          saveState();
+          renderMessages();
+          showToast('Đã quay lại mốc trước đó.');
+        }
+      );
+    }
+
+    function confirmDeleteSingle(msgId) {
+      openConfirmModal(
+        'Xóa tin nhắn này?',
+        'Tin nhắn của bà Kalyani sẽ bị xóa khỏi lịch sử cuộc trò chuyện.',
+        () => {
+          state.messages = state.messages.filter(m => m.id !== msgId);
+          recalculateHudFromHistory();
+          saveState();
+          renderMessages();
+          showToast('Đã xóa tin nhắn.');
+        }
+      );
+    }
+
+    /* =========================================================================
+       9. NGĂN KÉO SỔ TRI THỨC (GIA PHẢ · KÝ ỨC · 30 HẠT GIỐNG)
+       ========================================================================= */
+    function openLoreDrawer(tab = 'family') {
+      closeSettingsDrawer();
+      document.getElementById('drawer-lore-backdrop').classList.remove('hidden');
+      document.getElementById('drawer-lore').classList.remove('translate-x-full');
+      switchLoreTab(tab);
+    }
+
+    function closeLoreDrawer() {
+      document.getElementById('drawer-lore-backdrop').classList.add('hidden');
+      document.getElementById('drawer-lore').classList.add('translate-x-full');
+    }
+
+    function switchLoreTab(tab) {
+      ['family', 'memory', 'seeds'].forEach(t => {
+        document.getElementById(`lore-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.lore-tab').forEach(btn => {
+        const active = btn.dataset.loreTab === tab;
+        btn.style.borderColor = active ? '#e7ba7f' : 'transparent';
+        btn.style.color = active ? 'var(--gold-light)' : 'var(--text-muted)';
+      });
+      if (tab === 'family') renderFamilyTab();
+      if (tab === 'memory') { renderEraGrid(); renderMemoriesTab(); }
+      if (tab === 'seeds') { updateSeedFilterButtons(); renderSeedsList(); }
+    }
+
+    function renderFamilyTab() {
+      const eraObj = ERA_DEFINITIONS[state.era] || ERA_DEFINITIONS['ERA-1A'];
+      document.getElementById('lore-era-badge').textContent = eraObj.code;
+      document.getElementById('lore-era-lock-desc').textContent = eraObj.lockSummary;
+
+      document.getElementById('family-cards-container').innerHTML = FAMILY_PROFILES.map(p => `
+        <div class="p-3 rounded-xl border" style="background: var(--bg-surface-2); border-color: var(--border-subtle); border-left: 3.5px solid ${p.color};">
+          <div class="font-serif text-[13.5px] font-bold" style="color: var(--gold-light);">${escapeHtml(p.name)}</div>
+          <div class="text-[11px] font-semibold mt-0.5" style="color: var(--gold-warm);">${escapeHtml(p.role)}</div>
+          <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(p.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMemoriesTab() {
+      const box = document.getElementById('memory-list-container');
+      const list = state.memories || [];
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-center py-8 text-xs" style="color: var(--text-muted);">Chưa có ký ức nào được ghi lại. Hãy thêm các quyết định quan trọng của bà Kalyani vào đây.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(m => `
+        <div class="p-3 rounded-xl border transition ${m.active ? '' : 'opacity-55'}"
+          style="background: var(--bg-surface-2); border-color: ${m.active ? 'var(--border-gold)' : 'var(--border-subtle)'};">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#d3a56c]/20" style="color: var(--gold-light);">
+              ${escapeHtml(m.category)}
+            </span>
+            <div class="flex items-center gap-2">
+              <label class="flex items-center gap-1 text-[11px] cursor-pointer" style="color: var(--text-muted);">
+                <input type="checkbox" ${m.active ? 'checked' : ''} onchange="toggleMemory('${m.id}')" class="accent-[#d3a56c] w-4 h-4 cursor-pointer" />
+                <span>Bật</span>
+              </label>
+              <button onclick="deleteMemory('${m.id}')" class="text-xs hover:text-red-400 px-1" style="color: var(--text-muted);" title="Xóa ký ức">✕</button>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(m.content)}</p>
+        </div>
+      `).join('');
+    }
+
+    function addMemory() {
+      const cat = document.getElementById('mem-category').value;
+      const input = document.getElementById('mem-content');
+      const content = input.value.trim();
+      if (!content) {
+        showToast('Vui lòng nhập nội dung ký ức.');
+        return;
+      }
+      state.memories.unshift({
+        id: 'mem_' + Date.now(),
+        category: cat,
+        content,
+        active: true
+      });
+      input.value = '';
+      saveState();
+      updateHeaderHUD();
+      renderMemoriesTab();
+      showToast('Đã lưu vào Sổ Ký Ức!');
+    }
+
+    function toggleMemory(id) {
+      const item = state.memories.find(m => m.id === id);
+      if (item) {
+        item.active = !item.active;
+        saveState();
+        updateHeaderHUD();
+        renderMemoriesTab();
+      }
+    }
+
+    function deleteMemory(id) {
+      state.memories = state.memories.filter(m => m.id !== id);
+      saveState();
+      updateHeaderHUD();
+      renderMemoriesTab();
+    }
+
+    function renderEraGrid() {
+      const grid = document.getElementById('era-selector-grid');
+      grid.innerHTML = Object.values(ERA_DEFINITIONS).map(e => {
+        const active = state.era === e.code;
+        return `
+          <button onclick="confirmSwitchEra('${e.code}')"
+            class="text-left p-2.5 rounded-xl border transition hover:brightness-110"
+            style="background: ${active ? 'var(--grad-royal)' : 'var(--bg-surface)'}; border-color: ${active ? '#e7ba7f' : 'var(--border-subtle)'};">
+            <div class="font-serif text-xs font-bold" style="color: ${active ? '#fff0d0' : 'var(--gold-light)'};">${e.code}</div>
+            <div class="text-[11px] mt-0.5 line-clamp-1" style="color: ${active ? '#f7e5db' : 'var(--text-muted)'};">${escapeHtml(e.title)}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function confirmSwitchEra(eraCode) {
+      const target = ERA_DEFINITIONS[eraCode];
+      if (!target || eraCode === state.era) return;
+      openConfirmModal(
+        `Chuyển sang mốc ${target.code}?`,
+        `${target.title}. ${target.lockSummary}`,
+        () => {
+          state.era = eraCode;
+          saveState();
+          updateHeaderHUD();
+          renderEraGrid();
+          renderFamilyTab();
+          showToast(`Đã chuyển mốc thời kỳ sang ${target.code} — ${target.title}.`);
+        }
+      );
+    }
+
+    function setSeedFilter(filter) {
+      currentSeedFilter = filter;
+      updateSeedFilterButtons();
+      renderSeedsList();
+    }
+
+    function updateSeedFilterButtons() {
+      document.querySelectorAll('.seed-filter-btn').forEach(btn => {
+        const active = btn.dataset.seedFilter === currentSeedFilter;
+        btn.style.background = active ? 'var(--grad-royal)' : 'var(--bg-surface)';
+        btn.style.borderColor = active ? '#e7ba7f' : 'var(--border-subtle)';
+        btn.style.color = active ? '#fff0d0' : 'var(--text-muted)';
+      });
+    }
+
+    function renderSeedsList() {
+      const q = (document.getElementById('seed-search-input')?.value || '').trim().toLowerCase();
+      const filtered = SCENE_SEEDS.filter(s => {
+        const matchGroup = currentSeedFilter === 'all' || s.group === currentSeedFilter;
+        const matchSearch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.era.toLowerCase().includes(q);
+        return matchGroup && matchSearch;
+      });
+
+      document.getElementById('seeds-list-container').innerHTML = filtered.map(seed => `
+        <div class="p-3 rounded-xl border flex flex-col gap-1.5" style="background: var(--bg-surface-2); border-color: ${seed.group === 'dharamveer' ? 'rgba(138, 200, 180, 0.45)' : 'var(--border-subtle)'};">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-serif text-[13px] font-bold" style="color: ${seed.group === 'dharamveer' ? '#bdf6e2' : 'var(--gold-light)'};">${escapeHtml(seed.title)}</div>
+            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#d3a56c]/20" style="color: var(--gold-warm);">${seed.era}</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${escapeHtml(seed.desc)}</p>
+          <div class="pt-1 flex justify-end">
+            <button onclick="confirmLaunchSeed('${seed.id}')"
+              class="px-3 py-1 rounded-lg text-[11px] font-bold border transition hover:brightness-110"
+              style="background: var(--grad-royal); border-color: var(--border-gold); color: #fff0d0;">
+              Mở khoảnh khắc này →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function confirmLaunchSeed(seedId) {
+      const seed = SCENE_SEEDS.find(s => s.id === seedId);
+      if (!seed) return;
+      openConfirmModal(
+        `Mở khoảnh khắc "${seed.title}"?`,
+        `Hệ thống sẽ chuyển sang mốc ${seed.era} và dẫn cảnh mở đầu mới ngay trong phiên chơi này để Bà Kalyani tự quyết định.`,
+        async () => {
+          state.era = seed.era;
+          saveState();
+          updateHeaderHUD();
+          closeLoreDrawer();
+          await sendUserMessage(`[Chuyển sang khoảnh khắc mới · ${seed.era}: ${seed.title} — ${seed.desc}. Hãy dựng cảnh mở đầu thật sống động cho các NPC, tuyệt đối không viết lời hay hành động thay bà Kalyani.]`);
+        }
+      );
+    }
+
+    /* =========================================================================
+       10A. MODAL GIỚI THIỆU & SAO LƯU / KHÔI PHỤC JSON
+       ========================================================================= */
+    function openIntroModal() {
+      document.getElementById('modal-intro').classList.remove('hidden');
+    }
+
+    function closeIntroModal() {
+      document.getElementById('modal-intro').classList.add('hidden');
+      if (!state.introSeen) {
+        state.introSeen = true;
+        saveState();
+      }
+    }
+
+    function exportSaveJSON() {
+      const exportData = {
+        ...state,
+        settings: { ...state.settings, apiKey: '' } // Không xuất API Key ra file lưu để đảm bảo an toàn
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `co-dau-8-tuoi-kalyani-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống bản lưu JSON (không kèm API Key).');
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.messages)) throw new Error('Tệp không hợp lệ');
+          const preservedKey = state.settings.apiKey || '';
+          state = {
+            ...createInitialState(),
+            ...parsed,
+            settings: {
+              ...createInitialState().settings,
+              ...(parsed.settings || {}),
+              apiKey: parsed.settings?.apiKey || preservedKey
+            }
+          };
+          saveState();
+          applyThemeAndHudSettings();
+          recalculateHudFromHistory();
+          renderMessages();
+          scrollToBottom(false);
+          closeSettingsDrawer();
+          showToast('Đã khôi phục bản lưu thành công!');
+        } catch (err) {
+          showToast('Tệp JSON không đúng định dạng bản lưu.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmResetSession() {
+      openConfirmModal(
+        'Khởi động lại về Ngày 01?',
+        'Toàn bộ cuộc trò chuyện hiện tại sẽ quay về cảnh mở đầu ERA-1A tại sân trong Dinh thự nhà Singh (API Key và giao diện vẫn được giữ nguyên).',
+        () => {
+          const keepSettings = { ...state.settings };
+          state = createInitialState();
+          state.settings = keepSettings;
+          state.introSeen = true;
+          saveState();
+          updateHeaderHUD();
+          renderMessages();
+          scrollToBottom(false);
+          closeSettingsDrawer();
+          showToast('Đã trở về buổi chiều Ngày 01 tại Dinh thự Singh.');
+        }
+      );
+    }
+
+    /* =========================================================================
+       10. NGĂN KÉO CÀI ĐẶT (2 TAB), 3 CHẾ ĐỘ KẾT NỐI, CHỦ ĐỀ, PWA & SAO LƯU
+       ========================================================================= */
+    function openSettingsDrawer(tab = 'general') {
+      closeLoreDrawer();
+      document.getElementById('toggle-light-theme').checked = !!state.settings.lightTheme;
+      document.getElementById('toggle-show-hud').checked = state.settings.showHud !== false;
+      document.getElementById('settings-depth-select').value = state.settings.dialogueDepth || 'detailed';
+      document.getElementById('input-temperature').value = state.settings.temperature || 0.9;
+      document.getElementById('temp-val-label').textContent = (parseFloat(state.settings.temperature) || 0.9).toFixed(2);
+      document.getElementById('select-connection-mode').value = state.settings.connectionMode || 'builtin';
+      document.getElementById('input-api-key').value = state.settings.apiKey || '';
+      document.getElementById('input-proxy-url').value = state.settings.proxyUrl || '/api/chat';
+      document.getElementById('select-model').value = state.settings.model || 'gemini-3-flash-preview';
+      updateConnectionModeUI();
+      switchSettingsTab(tab);
+
+      document.getElementById('drawer-settings-backdrop').classList.remove('hidden');
+      document.getElementById('drawer-settings').classList.remove('translate-x-full');
+    }
+
+    function switchSettingsTab(tab) {
+      ['general', 'publish'].forEach(t => {
+        document.getElementById(`settings-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.settings-tab').forEach(btn => {
+        const active = btn.dataset.settingsTab === tab;
+        btn.style.borderColor = active ? '#e7ba7f' : 'transparent';
+        btn.style.color = active ? 'var(--gold-light)' : 'var(--text-muted)';
+      });
+    }
+
+    function updateConnectionModeUI() {
+      const mode = document.getElementById('select-connection-mode').value;
+      document.getElementById('conn-box-builtin').classList.toggle('hidden', mode !== 'builtin');
+      document.getElementById('conn-box-apikey').classList.toggle('hidden', mode !== 'apikey');
+      document.getElementById('conn-box-proxy').classList.toggle('hidden', mode !== 'proxy');
+    }
+
+    function changeDialogueDepth(depth) {
+      if (!DIALOGUE_DEPTH_PROFILES[depth]) return;
+      state.settings.dialogueDepth = depth;
+      const quickEl = document.getElementById('quick-depth-select');
+      const setEl = document.getElementById('settings-depth-select');
+      if (quickEl) quickEl.value = depth;
+      if (setEl) setEl.value = depth;
+      saveState();
+      showToast(`Đã đổi độ dài lời thoại: ${DIALOGUE_DEPTH_PROFILES[depth].label}`);
+    }
+
+    function updateTemperaturePreview(val) {
+      document.getElementById('temp-val-label').textContent = parseFloat(val).toFixed(2);
+    }
+
+    function saveTemperature(val) {
+      state.settings.temperature = parseFloat(val) || 0.9;
+      saveState();
+    }
+
+    function closeSettingsDrawer() {
+      document.getElementById('drawer-settings-backdrop').classList.add('hidden');
+      document.getElementById('drawer-settings').classList.add('translate-x-full');
+    }
+
+    function applyThemeAndHudSettings() {
+      const isLight = !!state.settings.lightTheme;
+      document.body.classList.toggle('theme-light', isLight);
+      document.body.classList.toggle('hide-hud', state.settings.showHud === false);
+      const quickThemeBtn = document.getElementById('btn-quick-theme');
+      if (quickThemeBtn) quickThemeBtn.textContent = isLight ? '🌙' : '☀️';
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f6eee0' : '#211c27');
+      const quickDepth = document.getElementById('quick-depth-select');
+      if (quickDepth) quickDepth.value = state.settings.dialogueDepth || 'detailed';
+    }
+
+    function toggleLightTheme(isLight) {
+      state.settings.lightTheme = isLight;
+      applyThemeAndHudSettings();
+      const cb = document.getElementById('toggle-light-theme');
+      if (cb) cb.checked = isLight;
+      saveState();
+    }
+
+    function toggleHudVisibility(show) {
+      state.settings.showHud = show;
+      applyThemeAndHudSettings();
+      saveState();
+    }
+
+    function toggleApiKeyMask() {
+      const inp = document.getElementById('input-api-key');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveApiSettings() {
+      state.settings.connectionMode = document.getElementById('select-connection-mode').value || 'builtin';
+      state.settings.apiKey = document.getElementById('input-api-key').value.trim();
+      state.settings.proxyUrl = document.getElementById('input-proxy-url').value.trim() || '/api/chat';
+      state.settings.model = document.getElementById('select-model').value || 'gemini-3-flash-preview';
+      saveState();
+      showToast('Đã lưu cấu hình kết nối Gemini AI!');
+    }
+
+    function copyProxySnippet() {
+      const code = document.getElementById('vercel-proxy-snippet').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép mã nguồn api/chat.js cho Vercel!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Khởi tạo Dynamic PWA Manifest + Biểu tượng Vương miện & Hoa sen Rajasthan bằng Blob URL
+    function initDynamicPWAManifest() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#542b37"/>
+              <stop offset="55%" stop-color="#493344"/>
+              <stop offset="100%" stop-color="#173f45"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#g)"/>
+          <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="#d3a56c" stroke-width="10"/>
+          <path d="M116 336 L146 184 L216 244 L256 144 L296 244 L366 184 L396 336 Z" fill="#f5d5a6" stroke="#d3a56c" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="122" y="352" width="268" height="28" rx="14" fill="#d3a56c"/>
+          <circle cx="256" cy="126" r="16" fill="#ffe9cb"/>
+          <circle cx="144" cy="168" r="12" fill="#ffe9cb"/>
+          <circle cx="368" cy="168" r="12" fill="#ffe9cb"/>
+        </svg>`;
+        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        document.getElementById('pwa-icon-link').href = iconDataUrl;
+        document.getElementById('pwa-apple-icon').href = iconDataUrl;
+
+        const manifestObj = {
+          name: 'Cô Dâu 8 Tuổi · Dinh Thự Nhà Singh',
+          short_name: 'Dinh Thự Singh',
+          description: 'Nhập vai Bà Kalyani Devi Singh trong thế giới Cô Dâu 8 Tuổi (Balika Vadhu)',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#211c27',
+          theme_color: '#211c27',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        document.getElementById('pwa-manifest-link').href = URL.createObjectURL(blob);
+      } catch (e) {
+        // Bỏ qua an toàn nếu môi trường hạn chế Blob manifest
+      }
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmAction = onConfirm;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      confirmAction = null;
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    function toggleQuickCommands() {
+      document.getElementById('quick-commands-panel').classList.toggle('hidden');
+    }
+
+    function renderQuickCommandPills() {
+      const renderChips = (cmds, accent) => cmds.map(c => `
+        <button type="button" onclick="insertCommand('${c}')"
+          class="px-2.5 py-1 rounded-lg text-[11.5px] font-mono border transition hover:brightness-115 active:scale-95"
+          style="border-color: ${accent}; background: var(--bg-surface-2); color: var(--text-primary);">
+          ${c}
+        </button>`).join('');
+
+      document.getElementById('cmd-group-house').innerHTML = renderChips(HOUSE_COMMANDS, 'var(--border-gold)');
+      document.getElementById('cmd-group-dharamveer').innerHTML = renderChips(DHARAMVEER_COMMANDS, 'rgba(138, 200, 180, 0.55)');
+    }
+
+    function autoResizeInput() {
+      const el = document.getElementById('chat-input');
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 150) + 'px';
+    }
+
+    let toastTimeout = null;
+    function showToast(message, duration = 3400) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), duration);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDynamicPWAManifest();
+      applyThemeAndHudSettings();
+      renderQuickCommandPills();
+      recalculateHudFromHistory();
+      renderMessages();
+      scrollToBottom(false);
+
+      if (!state.introSeen) {
+        openIntroModal();
+      }
+
+      // Xử lý nút đồng ý trong modal xác nhận
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        const fn = confirmAction;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Tự co giãn ô nhập & gửi bằng Enter (Shift+Enter xuống dòng)
+      const chatInput = document.getElementById('chat-input');
+      chatInput.addEventListener('input', autoResizeInput);
+      chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendUserMessage();
+        }
+      });
+
+      // Nút cuộn nhanh xuống cuối
+      const scrollBox = document.getElementById('chat-scroll');
+      const downBtn = document.getElementById('btn-scroll-down');
+      scrollBox.addEventListener('scroll', () => {
+        const dist = scrollBox.scrollHeight - scrollBox.scrollTop - scrollBox.clientHeight;
+        downBtn.classList.toggle('hidden', dist < 160);
+      });
+    });
+  </script>
+</body>
+</html>
